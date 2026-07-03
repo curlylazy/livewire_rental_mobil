@@ -26,4 +26,11 @@ class PaketModel extends Model
                 ->orWhere('fasilitas', 'like', "%$katakunci%");
         });
     }
+
+    protected function casts(): array
+    {
+        return [
+            'fasilitas' => 'array',
+        ];
+    }
 }

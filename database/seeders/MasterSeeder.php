@@ -41,7 +41,7 @@ class MasterSeeder extends Seeder
             'harga' => 450000,
             'isDriver' => true,
             'isFuel' => false,
-            'fasilitas' => 'Air Mineral, AC Dingin, Tissue',
+            'fasilitas' => ['Air Mineral', 'AC Dingin', 'Tissue'],
         ]);
         PaketModel::create([
             'tipe_mobil' => 'SUV',
@@ -50,7 +50,7 @@ class MasterSeeder extends Seeder
             'harga' => 400000,
             'isDriver' => false,
             'isFuel' => false,
-            'fasilitas' => 'Air Mineral, Charger HP',
+            'fasilitas' => ['Air Mineral', 'Charger HP'],
         ]);
         PaketModel::create([
             'tipe_mobil' => 'Mobil Besar/Keluarga',
@@ -59,7 +59,7 @@ class MasterSeeder extends Seeder
             'harga' => 750000,
             'isDriver' => true,
             'isFuel' => true,
-            'fasilitas' => 'Air Mineral, Snack, Tissue',
+            'fasilitas' => ['Air Mineral', 'Snack', 'Tissue'],
         ]);
         PaketModel::create([
             'tipe_mobil' => 'Mobil Mewah (Luxury)',
@@ -68,7 +68,7 @@ class MasterSeeder extends Seeder
             'harga' => 2000000,
             'isDriver' => true,
             'isFuel' => true,
-            'fasilitas' => 'Air Mineral, Snack, Selimut, Buah-buahan segar',
+            'fasilitas' => ['Air Mineral', 'Snack', 'Selimut', 'Buah-buahan segar'],
         ]);
 
         // 3. Seed Testimoni

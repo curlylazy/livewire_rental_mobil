@@ -43,7 +43,7 @@ class PaketForm extends Form
         $this->harga = $data->harga;
         $this->isDriver = (bool)$data->isDriver;
         $this->isFuel = (bool)$data->isFuel;
-        $this->fasilitas = json_decode($data->fasilitas);
+        $this->fasilitas = is_array($data->fasilitas) ? $data->fasilitas : json_decode($data->fasilitas, true);
     }
 
     public function prepare()

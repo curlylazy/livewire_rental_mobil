@@ -6,11 +6,15 @@ use Livewire\Component;
 
 new class extends Component
 {
-    public $pageTitle = "User";
-    public $pageName = "user";
+    public $pageTitle = 'User';
+
+    public $pageName = 'user';
+
     public $isEdit = false;
-    public $id = "";
-    public $nama = "";
+
+    public $id = '';
+
+    public $nama = '';
 
     public UserForm $form;
 
@@ -18,10 +22,10 @@ new class extends Component
     {
         if (empty($id)) {
             $this->isEdit = false;
-            $this->pageTitle = "Tambah User";
+            $this->pageTitle = 'Tambah User';
         } else {
             $this->isEdit = true;
-            $this->pageTitle = "Edit User";
+            $this->pageTitle = 'Edit User';
             $this->readData($id);
         }
     }
@@ -30,7 +34,7 @@ new class extends Component
     {
         $this->form->setPost($id);
         $this->id = $id;
-        $this->nama = $this->form->namauser;
+        $this->nama = $this->form->nama;
     }
 
     public function save()
@@ -42,8 +46,9 @@ new class extends Component
 
             $this->redirect("/$this->pageName", navigate: true);
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Flux::toast(heading: 'Kesalahan', text: $e->getMessage(), variant: 'danger');
+
             return;
         }
     }
@@ -51,13 +56,13 @@ new class extends Component
     public function saveAdd()
     {
         $this->form->store();
-        Flux::toast(heading: 'Berhasil', text: "berhasil tambah data ".$this->form->namauser, variant: 'success');
+        Flux::toast(heading: 'Berhasil', text: 'berhasil tambah data '.$this->form->nama, variant: 'success');
     }
 
     public function saveEdit()
     {
         $this->form->update();
-        Flux::toast(heading: 'Berhasil', text: "berhasil update data ".$this->form->namauser, variant: 'success');
+        Flux::toast(heading: 'Berhasil', text: 'berhasil update data '.$this->form->nama, variant: 'success');
     }
 
     public function render()
@@ -107,9 +112,15 @@ new class extends Component
                 </flux:field>
 
                 <flux:field>
+                    <flux:label>Password</flux:label>
+                    <flux:input type="password" wire:model="form.password" icon="key" placeholder="{{ $isEdit ? 'Kosongkan jika tidak ingin mengubah password' : 'Masukkan password...' }}" />
+                    <flux:error name="form.password" />
+                </flux:field>
+
+                <flux:field class="md:col-span-2">
                     <flux:label>Nama Lengkap</flux:label>
-                    <flux:input wire:model="form.namauser" placeholder="Masukkan nama lengkap..." />
-                    <flux:error name="form.namauser" />
+                    <flux:input wire:model="form.nama" placeholder="Masukkan nama lengkap..." />
+                    <flux:error name="form.nama" />
                 </flux:field>
 
                 <flux:field class="md:col-span-2">
@@ -121,11 +132,7 @@ new class extends Component
                     <flux:error name="form.akses" />
                 </flux:field>
 
-                <flux:field class="md:col-span-2">
-                    <flux:label>Password</flux:label>
-                    <flux:input type="password" wire:model="form.password" icon="key" placeholder="{{ $isEdit ? 'Kosongkan jika tidak ingin mengubah password' : 'Masukkan password...' }}" />
-                    <flux:error name="form.password" />
-                </flux:field>
+                
                 
             </div>
 

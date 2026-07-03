@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('merk');
             $table->string('mobil');
             $table->integer('harga');
+            $table->string('gambar')->nullable();
             $table->boolean('isDriver')->default(false);
             $table->boolean('isFuel')->default(false);
             $table->json('fasilitas')->nullable();

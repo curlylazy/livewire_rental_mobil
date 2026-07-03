@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Facade;
+
 return [
 
     /*
@@ -150,4 +152,21 @@ return [
     'desc2' => 'Apakah Anda siap untuk mengubah pengalaman online Anda? <b>Bali Coding</b> hadir untuk memenuhi kebutuhan digital Anda dengan. Pembuatan <b>Web Aplikasi</b>, <b>E-Commerce</b>, <b>Katalog Produk</b>, <b>Company Profile</b>, dan <b>Mobile Apps</b>',
     'wa_sales_1' => '+628563735581',
     'wa_sales_2' => '+628563735581',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Aliases Class : from App/Lib dir
+    |--------------------------------------------------------------------------
+    |
+    |
+    */
+
+    'aliases' => Facade::defaultAliases()->merge([
+        'Pagination' => 'App\Lib\Pagination',
+        'Option' => 'App\Lib\Option',
+        'GetString' => 'App\Lib\GetString',
+        'IDateTime' => 'App\Lib\IDateTime',
+        'ImageUtils' => 'App\Lib\ImageUtils',
+        'CssExcel' => 'App\Lib\CssExcel',
+    ])->toArray(),
 ];

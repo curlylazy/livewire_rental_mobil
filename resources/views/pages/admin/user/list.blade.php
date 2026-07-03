@@ -1,57 +1,58 @@
 <?php
 
-use Livewire\Component;
-use Livewire\WithPagination;
-use Livewire\Attributes\Url;
 use App\Models\UserModel;
 use Flux\Flux;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 new class extends Component
 {
     use WithPagination;
 
-    public $pageTitle = "User";
-    public $pageName = "user";
-    public $selectedKode = "";
-    public $selectedNama = "";
+    public $pageTitle = 'User';
+
+    public $pageName = 'user';
+
+    public $selectedKode = '';
+
+    public $selectedNama = '';
 
     #[Url]
-    public $katakunci = "";
+    public $katakunci = '';
 
-    public function mount()
-    {
-    }
+    public function mount() {}
 
     public function readData()
     {
         $data = UserModel::search($this->katakunci)->paginate(20);
+
         return $data;
     }
 
-    public function hapus(String $id)
+    public function hapus(string $id)
     {
-        try
-        {
+        try {
             $data = UserModel::findOrFail($id);
-            $namadata = $data->namauser;
+            $namadata = $data->nama;
             $data->delete();
             Flux::modal('modalConfirm')->close();
 
             $this->readData();
 
             session()->flash('success', "berhasil hapus data $namadata");
-        } catch (\Exception $e) {
-            $this->dispatch('notif', message: "gagal simpan data : ".$e->getMessage(), icon: "error");
+        } catch (Exception $e) {
+            $this->dispatch('notif', message: 'gagal simpan data : '.$e->getMessage(), icon: 'error');
         }
     }
 
     public function render()
     {
         return $this->view([
-            "dataRows" => $this->readData(),
+            'dataRows' => $this->readData(),
         ])
-        ->layout('layouts.admin')
-        ->title("$this->pageTitle | ".config('app.webname'));
+            ->layout('layouts.admin')
+            ->title("$this->pageTitle | ".config('app.webname'));
     }
 };
 
@@ -101,11 +102,11 @@ new class extends Component
                     <flux:table.row class="hover:cursor-pointer">
                         <flux:table.cell>{{ $loop->index + 1 }}</flux:table.cell>
                         <flux:table.cell>{{ $data->username }}</flux:table.cell>
-                        <flux:table.cell>{{ $data->namauser }}</flux:table.cell>
+                        <flux:table.cell>{{ $data->nama }}</flux:table.cell>
                         <flux:table.cell>{{ IDateTime::formatDate($data->created_at) }}</flux:table.cell>
                         <flux:table.cell>
-                            <flux:button variant="primary" size="sm" icon="pencil-square" href='{{ url("/admin/$$pageName/$data->kodeuser") }}' />
-                            <flux:button variant="danger" size="sm" icon="trash" wire:click='$dispatch("confirm-delete", { data: {{ $data }} })' />
+                            <flux:button variant="primary" size="xs" icon="pencil-square" href='{{ url("/admin/$pageName/edit/$data->id") }}' />
+                            <flux:button variant="danger" size="xs" icon="trash" wire:click="$dispatch('confirm-delete', { data: {{ $data }} })" />
                         </flux:table.cell>
                     </flux:table.row>
                 @endforeach
@@ -124,12 +125,12 @@ new class extends Component
                     <flux:heading size="lg">{{ $data->username }}</flux:heading>
                     <div class="flex gap-y-2">
                         <div class="grow flex flex-col gap-1 mt-2">
-                            <flux:text>{{ $data->namauser }}</flux:text>
+                            <flux:text>{{ $data->nama }}</flux:text>
                             <flux:text>{{ IDateTime::formatDate($data->created_at) }}</flux:text>
                         </div>
                         <div>
-                            <flux:button variant="primary" size="sm" icon="pencil-square" />
-                            <flux:button variant="danger" size="sm" icon="trash" />
+                            <flux:button variant="primary" size="xs" icon="pencil-square" href='{{ url("/admin/$pageName/edit/$data->id") }}' />
+                            <flux:button variant="danger" size="xs" icon="trash" wire:click="$dispatch('confirm-delete', { data: {{ $data }} })"/>
                         </div>
                     </div>
                 </flux:card>
@@ -144,7 +145,7 @@ new class extends Component
     $wire.on('confirm-delete', (e) => {
         Swal.fire({
             title: 'Hapus Data',
-            text: `Hapus data ${$e.data.namauser} dari sistem, lanjutkan ?`,
+            text: `Hapus data ${e.data.nama} dari sistem, lanjutkan ?`,
             icon: "question",
             showCancelButton: true,
         }).then((result) => {

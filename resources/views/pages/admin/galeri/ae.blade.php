@@ -111,14 +111,14 @@ new class extends Component
 
     <div class="mt-4">
         <form wire:submit="save">
-            <div class="grid grid-cols-1 gap-4">
-                <flux:field>
+            <div class="grid grid-cols-2 gap-4">
+                <flux:field class="md:col-span-2">
                     <flux:label>Nama Galeri</flux:label>
                     <flux:input wire:model="form.nama" placeholder="Masukkan nama galeri..." />
                     <flux:error name="form.nama" />
                 </flux:field>
 
-                <flux:field>
+                {{-- <flux:field>
                     <flux:label>Gambar</flux:label>
                     @if($form->gambar)
                         <div class="mb-3 flex items-start gap-3">
@@ -128,7 +128,17 @@ new class extends Component
                     @endif
                     <flux:input type="file" wire:model="form.gambarFile" accept="image/*" />
                     <flux:error name="form.gambarFile" />
-                </flux:field>
+                </flux:field> --}}
+                
+                <div class="md:col-span-1">
+                    <x-partials.imgupload
+                        label="Gambar"
+                        model="form.gambarFile"
+                        dispatchDelete="confirm-delete-gambar"
+                        :temp="$form->gambarFile"
+                        :gambar="$form->gambar"
+                    />
+                </div>
                 
             </div>
 

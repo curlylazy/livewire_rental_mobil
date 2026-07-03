@@ -93,11 +93,12 @@ new class extends Component
                 <flux:table.column>Driver</flux:table.column>
                 <flux:table.column>BBM</flux:table.column>
                 <flux:table.column>Create</flux:table.column>
+                <flux:table.column></flux:table.column>
             </flux:table.columns>
 
             <flux:table.rows>
                 @foreach ($dataRows as $data)
-                    <flux:table.row class="hover:cursor-pointer" wire:click="$dispatch('selected-data', { 'data' : {{ $data }} })">
+                    <flux:table.row class="hover:cursor-pointer">
                         <flux:table.cell>{{ $loop->index + 1 }}</flux:table.cell>
                         <flux:table.cell class="font-semibold">{{ $data->mobil }}</flux:table.cell>
                         <flux:table.cell>{{ $data->merk }}</flux:table.cell>
@@ -114,6 +115,10 @@ new class extends Component
                             </flux:badge>
                         </flux:table.cell>
                         <flux:table.cell>{{ IDateTime::formatDate($data->created_at) }}</flux:table.cell>
+                        <flux:table.cell>
+                            <flux:button variant="primary" size="xs" icon="pencil-square" href='{{ url("/admin/$pageName/edit/$data->kodepaket") }}' />
+                            <flux:button variant="danger" size="xs" icon="trash" wire:click="$dispatch('confirm-delete', { data: {{ $data }} })" />
+                        </flux:table.cell>
                     </flux:table.row>
                 @endforeach
             </flux:table.rows>
@@ -127,7 +132,6 @@ new class extends Component
                 <flux:card 
                     size="sm" 
                     class="hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:cursor-pointer"
-                    wire:click="$dispatch('selected-data', { 'data' : {{ $data }} })"
                 >
                     <div class="flex justify-between items-start gap-2">
                         <flux:heading size="lg">{{ $data->mobil }}</flux:heading>
@@ -139,7 +143,7 @@ new class extends Component
                             <flux:badge size="sm" color="{{ $data->isDriver ? 'green' : 'zinc' }}">Driver: {{ $data->isDriver ? 'Ya' : 'Tidak' }}</flux:badge>
                             <flux:badge size="sm" color="{{ $data->isFuel ? 'green' : 'zinc' }}">BBM: {{ $data->isFuel ? 'Ya' : 'Tidak' }}</flux:badge>
                         </div>
-                        <flux:text class="text-zinc-500 mt-1 truncate">Fasilitas: {{ $data->fasilitas ?? '-' }}</flux:text>
+                        <flux:text class="text-zinc-500 mt-1 truncate">Fasilitas: {{ is_array($data->fasilitas) ? implode(', ', $data->fasilitas) : ($data->fasilitas ?? '-') }}</flux:text>
                         <flux:text class="text-zinc-400 text-[10px] mt-1">{{ IDateTime::formatDate($data->created_at) }}</flux:text>
                     </div>
                 </flux:card>
@@ -147,38 +151,20 @@ new class extends Component
         </div>
         <flux:pagination :paginator="$dataRows" />
     </x-partials.viewsmall>
-
-    {{-- *** Modal Selected --}}
-    <x-partials.modal-selected>
-        <x-slot:pageTitle><span wire:text="pageTitle"></span></x-slot>
-        <x-slot:selectedNama><span wire:text="selectedNama"></span></x-slot>
-        <div class="flex flex-col gap-2">
-            <flux:button wire:click="$dispatch('edit')" icon='pencil'>Edit</flux:button>
-            <flux:button variant="danger" wire:click="$dispatch('confirm-delete')" icon='trash'>Delete</flux:button>
-        </div>
-    </x-partials.modal-selected>
-
-    {{-- *** Modal Confirm : Hapus --}}
-    <x-partials.modal-confirm mode="delete">
-        <x-slot:selectedNama><span wire:text="selectedNama"></span></x-slot>
-        <flux:button variant="danger" x-on:click="$wire.hapus($wire.selectedKode)">Ya</flux:button>
-    </x-partials.modal-confirm>
 </div>
 
 {{-- *** Script --}}
 <script>
-    $wire.on('selected-data', (e) => {
-        $wire.selectedNama = e.data.mobil;
-        $wire.selectedKode = e.data.kodepaket;
-        Flux.modal('modalPilihData').show();
-    });
-
-    $wire.on('edit', (e) => {
-        Livewire.navigate(`/admin/paket/edit/${$wire.selectedKode}`);
-    });
-
     $wire.on('confirm-delete', (e) => {
-        Flux.modal('modalPilihData').close();
-        Flux.modal('modalConfirm').show();
+        Swal.fire({
+            title: 'Hapus Data',
+            text: `Hapus data ${e.data.namapaket} dari sistem, lanjutkan ?`,
+            icon: "question",
+            showCancelButton: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $wire.hapus($e.data.kodeuser);
+            }
+        });
     });
 </script>

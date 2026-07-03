@@ -6,16 +6,23 @@ use Livewire\Component;
 
 new class extends Component
 {
-    public $pageTitle = "Paket Rental";
-    public $pageName = "paket";
-    public $isEdit = false;
-    public $id = "";
-    public $nama = "";
+    public $pageTitle = 'Paket Rental';
 
-    public $titleModalFasilitas = "";
+    public $pageName = 'paket';
+
+    public $isEdit = false;
+
+    public $id = '';
+
+    public $nama = '';
+
+    public $titleModalFasilitas = '';
+
     public $dataFasilitas;
-    public $fasilitas_id = "";
-    public $fasilitas_value = "";
+
+    public $fasilitas_id = '';
+
+    public $fasilitas_value = '';
 
     public PaketForm $form;
 
@@ -25,10 +32,10 @@ new class extends Component
 
         if (empty($id)) {
             $this->isEdit = false;
-            $this->pageTitle = "Tambah Paket";
+            $this->pageTitle = 'Tambah Paket';
         } else {
             $this->isEdit = true;
-            $this->pageTitle = "Edit Paket";
+            $this->pageTitle = 'Edit Paket';
             $this->readData($id);
         }
     }
@@ -39,23 +46,13 @@ new class extends Component
         $this->id = $id;
         $this->nama = $this->form->mobil;
 
-        // Populate dataFasilitas
+        // ** baca data fasilitas
         $this->dataFasilitas = collect([]);
-        if (is_array($this->form->fasilitas)) {
-            foreach ($this->form->fasilitas as $item) {
-                if (is_string($item)) {
-                    $this->dataFasilitas->push((object)[
-                        'id' => uniqid('fas_'),
-                        'nama' => $item,
-                    ]);
-                } elseif (is_object($item) || is_array($item)) {
-                    $itemObj = (object)$item;
-                    $this->dataFasilitas->push((object)[
-                        'id' => $itemObj->id ?? uniqid('fas_'),
-                        'nama' => $itemObj->nama ?? ($itemObj->value ?? ''),
-                    ]);
-                }
-            }
+        foreach ($this->form->fasilitas as $item) {
+            $this->dataFasilitas->push((object) [
+                'id' => uniqid('fas_'),
+                'nama' => $item,
+            ]);
         }
     }
 
@@ -71,8 +68,9 @@ new class extends Component
 
             $this->redirect("/admin/$this->pageName", navigate: true);
 
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Flux::toast(heading: 'Kesalahan', text: $e->getMessage(), variant: 'danger');
+
             return;
         }
     }
@@ -80,27 +78,24 @@ new class extends Component
     public function saveAdd()
     {
         $this->form->store();
-        Flux::toast(heading: 'Berhasil', text: "berhasil tambah data ".$this->form->mobil, variant: 'success');
+        Flux::toast(heading: 'Berhasil', text: 'berhasil tambah data '.$this->form->mobil, variant: 'success');
     }
 
     public function saveEdit()
     {
         $this->form->update();
-        Flux::toast(heading: 'Berhasil', text: "berhasil update data ".$this->form->mobil, variant: 'success');
+        Flux::toast(heading: 'Berhasil', text: 'berhasil update data '.$this->form->mobil, variant: 'success');
     }
 
     // ** extra
     public function saveFasilitas()
     {
-        if(empty($this->fasilitas_id))
-        {
-            $this->dataFasilitas->push((object)[
+        if (empty($this->fasilitas_id)) {
+            $this->dataFasilitas->push((object) [
                 'id' => uniqid('fas_'),
                 'nama' => $this->fasilitas_value,
             ]);
-        }
-        else
-        {
+        } else {
             $data = $this->dataFasilitas->firstWhere('id', $this->fasilitas_id);
             if ($data) {
                 $data->nama = $this->fasilitas_value;
@@ -108,8 +103,8 @@ new class extends Component
         }
 
         // Reset inputs
-        $this->fasilitas_id = "";
-        $this->fasilitas_value = "";
+        $this->fasilitas_id = '';
+        $this->fasilitas_value = '';
     }
 
     public function deleteFasilitas($id)
@@ -198,7 +193,7 @@ new class extends Component
                 <div class="md:col-span-2 flex flex-col gap-3 mt-2">
                     <div class="flex items-center justify-between">
                         <flux:label class="text-base font-semibold">Fasilitas Paket</flux:label>
-                        <flux:button icon="plus" size="sm" variant="primary" wire:click='$dispatch("fasilitas-add")'>Tambah</flux:button>
+                        <flux:button icon="plus" size="sm" variant="primary" wire:click="$dispatch('fasilitas-add')">Tambah</flux:button>
                     </div>
 
                     @if ($dataFasilitas && $dataFasilitas->count() > 0)
@@ -207,8 +202,8 @@ new class extends Component
                                 <div class="flex items-center justify-between p-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
                                     <span class="text-sm font-medium text-zinc-800 dark:text-zinc-200">{{ $item->nama }}</span>
                                     <div class="flex items-center gap-2">
-                                        <flux:button size="sm" icon="pencil-square" variant="ghost" wire:click='$dispatch("fasilitas-edit", { data: { fasilitas_id: "{{ $item->id }}", fasilitas_value: "{{ $item->nama }}" } })'></flux:button>
-                                        <flux:button size="sm" icon="trash" variant="ghost" class="text-red-500 hover:text-red-600 dark:text-red-400" wire:click='deleteFasilitas("{{ $item->id }}")'></flux:button>
+                                        <flux:button size="xs" icon="pencil-square" variant="primary" wire:click="$dispatch('fasilitas-edit', { data: { fasilitas_id: '{{ $item->id }}', fasilitas_value: '{{ $item->nama }}' } })"></flux:button>
+                                        <flux:button size="xs" icon="trash" variant="danger" wire:click="deleteFasilitas('{{ $item->id }}')"></flux:button>
                                     </div>
                                 </div>
                             @endforeach
@@ -240,7 +235,7 @@ new class extends Component
                 <flux:label>Fasilitas</flux:label>
                 <flux:input wire:model="fasilitas_value" placeholder="masukkan fasilitas yang didapatkan" />
             </flux:field>
-            <flux:button icon="check" variant="primary" wire:click='$dispatch("fasilitas-save")'>Simpan</flux:button>
+            <flux:button icon="check" variant="primary" wire:click="$dispatch('fasilitas-save')">Simpan</flux:button>
         </div>
     </flux:modal>
 
