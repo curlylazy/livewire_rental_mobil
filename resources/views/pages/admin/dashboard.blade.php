@@ -48,14 +48,18 @@ new class extends Component
     @endphp
 
     <!-- Header / Greeting Card -->
-    <div class="relative overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-8 md:p-5 shadow-sm">
+    {{-- <div class="relative overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-8 md:p-5 shadow-sm">
         <div>
             <h1 class="text-3xl md:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ $greeting }}, {{ Auth::user()->namauser ?? 'User' }}!</h1>
             <p class="mt-2 text-slate-500 dark:text-zinc-400 text-base font-medium max-w-xl">
                 Selamat datang kembali di panel admin {{ config('app.webname') }}. Berikut adalah ringkasan menu cepat dan performa sistem Anda hari ini.
             </p>
         </div>
-    </div>
+    </div> --}}
+
+    {{-- *** Header --}}
+    <flux:heading size="xl" level="1">{{ $pageTitle }}</flux:heading>
+    <flux:separator variant="subtle" class='' />
 
     <!-- Quick Menu / Stats Cards -->
     <div class="space-y-4">
@@ -63,42 +67,42 @@ new class extends Component
             <flux:icon name="bolt" class="size-6 text-amber-500" />
             <span>Menu Cepat</span>
         </h2>
-        
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Paket Armada -->
-            <x-partials.quick-menu 
-                href="#" 
-                icon="briefcase" 
-                color="indigo" 
-                title="Paket Armada" 
-                count="{{ $jmlPaket }}" 
+            <x-partials.quick-menu
+                href="#"
+                icon="briefcase"
+                color="indigo"
+                title="Paket Armada"
+                count="{{ $jmlPaket }}"
             />
 
             <!-- Layanan -->
             <x-partials.quick-menu
-                href="#" 
-                icon="bolt" 
-                color="emerald" 
-                title="Layanan" 
-                count="{{ $jmlLayanan }}" 
+                href="#"
+                icon="bolt"
+                color="emerald"
+                title="Layanan"
+                count="{{ $jmlLayanan }}"
             />
 
             <!-- Galeri -->
             <x-partials.quick-menu
-                href="#" 
-                icon="photo" 
-                color="pink" 
-                title="Galeri" 
-                count="{{ $jmlGaleri }}" 
+                href="#"
+                icon="photo"
+                color="pink"
+                title="Galeri"
+                count="{{ $jmlGaleri }}"
             />
 
             <!-- Testimoni -->
             <x-partials.quick-menu
-                href="#" 
-                icon="chat-bubble-left-right" 
-                color="amber" 
-                title="Testimoni" 
-                count="{{ $jmlTestimoni }}" 
+                href="#"
+                icon="chat-bubble-left-right"
+                color="amber"
+                title="Testimoni"
+                count="{{ $jmlTestimoni }}"
             />
         </div>
     </div>

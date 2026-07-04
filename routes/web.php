@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     return view('welcome');
@@ -10,7 +11,14 @@ Route::livewire('/', 'pages::dashboard')->name('dashboard');
 
 Route::livewire('/admin/login', 'pages-admin::login')->name('admin_login');
 Route::prefix('/admin')->middleware('auth')->group(function () {
+
+    Route::get('/logout', function () {
+        Auth::logout();
+        return redirect()->route('admin_login');
+    })->name('admin_logout');
+
     Route::livewire('/dashboard', 'pages-admin::dashboard')->name('admin_dashboard');
+
 
     Route::livewire('/user', 'pages-admin::user.list')->name('user_list');
     Route::livewire('/user/add', 'pages-admin::user.ae')->name('user_add');
@@ -31,5 +39,7 @@ Route::prefix('/admin')->middleware('auth')->group(function () {
     Route::livewire('/testimoni', 'pages-admin::testimoni.list')->name('testimoni_list');
     Route::livewire('/testimoni/add', 'pages-admin::testimoni.ae')->name('testimoni_add');
     Route::livewire('/testimoni/edit/{id}', 'pages-admin::testimoni.ae')->name('testimoni_edit');
+
+
 });
 

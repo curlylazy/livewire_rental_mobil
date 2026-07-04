@@ -58,8 +58,8 @@
 
             <div x-data="{ appearance: window.localStorage.getItem('flux.appearance') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }" class="px-2">
                 <div class="flex items-center gap-0.5 p-0.5 bg-zinc-200/60 dark:bg-zinc-950/50 border border-zinc-200/50 dark:border-zinc-800/50 rounded-lg">
-                    <button 
-                        type="button" 
+                    <button
+                        type="button"
                         x-on:click="appearance = 'light'; Livewire.dispatch('set-theme', { theme: 'light' })"
                         class="flex-1 flex justify-center items-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition-all duration-200 cursor-pointer"
                         :class="appearance === 'light' ? 'bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white shadow-xs border border-zinc-200/20 dark:border-zinc-700' : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 border border-transparent'"
@@ -67,8 +67,8 @@
                         <flux:icon name="sun" variant="micro" class="size-4" />
                         <span>Light</span>
                     </button>
-                    <button 
-                        type="button" 
+                    <button
+                        type="button"
                         x-on:click="appearance = 'dark'; Livewire.dispatch('set-theme', { theme: 'dark' })"
                         class="flex-1 flex justify-center items-center gap-1.5 py-1.5 rounded-md text-xs font-medium transition-all duration-200 cursor-pointer"
                         :class="appearance === 'dark' ? 'bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white shadow-xs border border-zinc-200/20 dark:border-zinc-700' : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 border border-transparent'"
@@ -82,26 +82,23 @@
             <flux:dropdown position="top" align="start" class="max-lg:hidden">
                 <flux:sidebar.profile avatar="https://fluxui.dev/img/demo/user.png" name="{{ Auth::user()->namauser ?? 'User' }}" />
                 <flux:menu>
-                    <flux:menu.item icon="arrow-right-start-on-rectangle" href="{{ url('/logout') }}" wire:navigate>Logout</flux:menu.item>
+                    <flux:menu.item icon="arrow-right-start-on-rectangle" href="#" wire:navigate wire:click="$dispatch('notif-confirm-logout', { url: '{{ route('admin_logout') }}' })">Logout</flux:menu.item>
                 </flux:menu>
             </flux:dropdown>
         </flux:sidebar>
 
 
-        
+
         <flux:header class="lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
             <flux:spacer />
             <flux:dropdown position="top" align="start">
                 <flux:profile avatar="https://fluxui.dev/img/demo/user.png" />
                 <flux:menu>
-                    <flux:menu.item icon="arrow-right-start-on-rectangle" href="{{ url('/logout') }}" wire:navigate>Logout</flux:menu.item>
+                    <flux:menu.item icon="arrow-right-start-on-rectangle" href="#" wire:navigate wire:click="$dispatch('notif-confirm-logout', { url: '{{ route('admin_logout') }}' })">Logout</flux:menu.item>
                 </flux:menu>
             </flux:dropdown>
         </flux:header>
-
-
-
 
         <flux:main class='light:bg-slate-50'>
             {{ $slot }}
@@ -141,6 +138,19 @@
                     Flux.modal('modalError').show();
                 });
 
+                Livewire.on('notif-confirm-logout', (e) => {
+                    Swal.fire({
+                        title: "Keluar dari Sistem ?",
+                        text: "Apakah anda ingin keluar dari sistem sekarang ?",
+                        icon: "question",
+                        showCancelButton: true,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = e.url;
+                        }
+                    });
+                });
+
                 Livewire.on('copy-to-clipboard', (e) => {
                     navigator.clipboard.writeText(e.url);
                     Livewire.dispatch('notif', { message: "Berhasil copy URL, silahkan paste URL tersebut di platform mana saja.", icon: "success" });
@@ -149,3 +159,4 @@
         </script>
     </body>
 </html>
+
