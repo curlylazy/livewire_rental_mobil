@@ -86,6 +86,7 @@ new class extends Component
         <flux:table :paginate="$dataRows">
             <flux:table.columns>
                 <flux:table.column>No</flux:table.column>
+                <flux:table.column>Icon</flux:table.column>
                 <flux:table.column>Title</flux:table.column>
                 <flux:table.column>Description</flux:table.column>
                 <flux:table.column>Create</flux:table.column>
@@ -95,6 +96,15 @@ new class extends Component
                 @foreach ($dataRows as $data)
                     <flux:table.row class="hover:cursor-pointer" wire:click="$dispatch('selected-data', { 'data' : {{ $data }} })">
                         <flux:table.cell>{{ $loop->index + 1 }}</flux:table.cell>
+                        <flux:table.cell>
+                            @if ($data->icon)
+                                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 [&>svg]:h-5 [&>svg]:w-5">
+                                    {!! $data->icon !!}
+                                </div>
+                            @else
+                                <span class="text-xs text-zinc-400">-</span>
+                            @endif
+                        </flux:table.cell>
                         <flux:table.cell>{{ $data->title }}</flux:table.cell>
                         <flux:table.cell>{{ Str::limit($data->description, 60) }}</flux:table.cell>
                         <flux:table.cell>{{ IDateTime::formatDate($data->created_at) }}</flux:table.cell>

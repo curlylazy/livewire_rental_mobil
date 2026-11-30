@@ -3,11 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::livewire('/', 'pages::dashboard')->name('dashboard');
+Route::livewire('/', 'pages-front::dashboard')->name('dashboard');
+Route::livewire('/armada', 'pages-front::armada')->name('armada');
 
 Route::livewire('/admin/login', 'pages-admin::login')->name('admin_login');
 Route::prefix('/admin')->middleware('auth')->group(function () {

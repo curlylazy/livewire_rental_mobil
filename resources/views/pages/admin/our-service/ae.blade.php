@@ -111,6 +111,20 @@ new class extends Component
                     <flux:textarea wire:model="form.description" placeholder="Masukkan deskripsi layanan..." rows="5" />
                     <flux:error name="form.description" />
                 </flux:field>
+
+                <flux:field>
+                    <flux:label>Icon (Kode SVG)</flux:label>
+                    <flux:textarea wire:model.live="form.icon" placeholder="<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; ...>...</svg>" rows="4" />
+                    <flux:error name="form.icon" />
+                    @if (! empty($form->icon))
+                        <div class="mt-2 inline-flex items-center gap-3 rounded-lg border border-zinc-200 dark:border-zinc-700 px-3 py-2">
+                            <span class="text-xs text-zinc-500">Preview:</span>
+                            <div class="flex h-8 w-8 items-center justify-center [&>svg]:h-6 [&>svg]:w-6">
+                                {!! $form->icon !!}
+                            </div>
+                        </div>
+                    @endif
+                </flux:field>
                 
             </div>
 

@@ -127,7 +127,7 @@ new class extends Component
 {{-- *** Views --}}
 <div>
     <x-partials.loader />
-
+450,000
     {{-- *** Header --}}
     <flux:heading size="xl" level="1">{{ $pageTitle }}</flux:heading>
     <flux:breadcrumbs class="mt-2 mb-2">
@@ -137,7 +137,7 @@ new class extends Component
         @if($isEdit)
             <flux:breadcrumbs.item>{{ $nama }}</flux:breadcrumbs.item>
         @endif
-        
+
     </flux:breadcrumbs>
     <flux:separator variant="subtle" class='mb-3' />
 
@@ -178,7 +178,7 @@ new class extends Component
 
                 <flux:field>
                     <flux:label>Harga Sewa (Rp)</flux:label>
-                    <flux:input type="number" wire:model="form.harga" placeholder="Masukkan harga sewa..." />
+                    <flux:input wire:model="form.harga" placeholder="Masukkan harga sewa..." x-mask:dynamic="$money($input)" />
                     <flux:error name="form.harga" />
                 </flux:field>
 
@@ -215,7 +215,7 @@ new class extends Component
                         </div>
                     @endif
                 </div>
-                
+
             </div>
 
             <div class="flex items-center gap-2 justify-start mt-6">

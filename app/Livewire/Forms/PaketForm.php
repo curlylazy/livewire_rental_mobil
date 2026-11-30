@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Lib\FilterString;
 use App\Models\PaketModel;
 use Livewire\Form;
 
@@ -22,7 +23,7 @@ class PaketForm extends Form
             'tipe_mobil' => 'required',
             'merk' => 'required',
             'mobil' => 'required',
-            'harga' => 'required|numeric',
+            'harga' => 'required',
             'isDriver' => 'boolean',
             'isFuel' => 'boolean',
             'fasilitas' => 'nullable',
@@ -49,6 +50,7 @@ class PaketForm extends Form
     public function prepare()
     {
         // Tempat untuk melakukan pra-proses data sebelum divalidasi
+        $this->harga = FilterString::filterDecimal($this->harga);
     }
 
     public function aftervalidated()

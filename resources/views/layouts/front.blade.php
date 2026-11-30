@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ config('app.name', 'Bali Car Rental') }}</title>
-    <meta name="description" content="Rental mobil di Bali dengan armada terawat, sopir profesional, dan chat WhatsApp 24/7 untuk kemudahan reservasi." />
+    @head
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -23,19 +22,19 @@
     <header class="bg-[var(--canvas-night)]">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="flex h-16 items-center justify-between">
-                <div class="font-semibold tracking-wide text-lg">Bali Car Rental</div>
+                <a href="/" class="font-semibold tracking-wide text-lg">Bli Catra Transport</a>
 
                 <nav class="hidden md:flex items-center gap-8 text-sm text-[rgba(255,255,255,0.9)]">
-                    <a class="hover:text-white" href="#home">Beranda</a>
-                    <a class="hover:text-white" href="#fleet">Armada</a>
-                    <a class="hover:text-white" href="#services">Layanan</a>
-                    <a class="hover:text-white" href="#about">Tentang Kami</a>
-                    <a class="hover:text-white" href="#contact">Kontak</a>
+                    <a class="hover:text-white {{ request()->is('/') ? 'text-white font-semibold' : '' }}" href="/">Beranda</a>
+                    <a class="hover:text-white {{ request()->is('armada*') ? 'text-white font-semibold' : '' }}" href="/armada">Armada</a>
+                    <a class="hover:text-white" href="/#services">Layanan</a>
+                    <a class="hover:text-white" href="/#about">Tentang Kami</a>
+                    <a class="hover:text-white" href="/#contact">Kontak</a>
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <a class="btn-pill btn-outline-on-dark hidden sm:inline-flex" href="#contact">Hubungi</a>
-                    <a class="btn-pill btn-outline-on-dark" href="#contact">Chat 24/7</a>
+                    <a class="btn-pill btn-outline-on-dark hidden sm:inline-flex" href="/#contact">Hubungi</a>
+                    <a class="btn-pill btn-outline-on-dark" href="/#contact">Chat 24/7</a>
                     <button
                         id="mobileMenuButton"
                         class="md:hidden text-white/90"
@@ -59,14 +58,14 @@
                 <button id="mobileMenuClose" class="text-white/90" aria-label="Tutup menu">✕</button>
             </div>
             <nav class="flex flex-col gap-1 px-5 pb-6">
-                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="#home" data-mobile-nav-link>Beranda</a>
-                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="#fleet" data-mobile-nav-link>Armada</a>
-                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="#services" data-mobile-nav-link>Layanan</a>
-                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="#about" data-mobile-nav-link>Tentang Kami</a>
-                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="#contact" data-mobile-nav-link>Kontak</a>
+                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10 {{ request()->is('/') ? 'bg-white/10 font-semibold' : '' }}" href="/" data-mobile-nav-link>Beranda</a>
+                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10 {{ request()->is('armada*') ? 'bg-white/10 font-semibold' : '' }}" href="/armada" data-mobile-nav-link>Armada</a>
+                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="/#services" data-mobile-nav-link>Layanan</a>
+                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="/#about" data-mobile-nav-link>Tentang Kami</a>
+                <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="/#contact" data-mobile-nav-link>Kontak</a>
                 <div class="mt-3 h-px bg-white/10"></div>
-                <a class="btn-pill btn-outline-on-dark mt-4 w-full justify-center" href="#contact" data-mobile-nav-link>Hubungi</a>
-                <a class="btn-pill btn-outline-on-dark mt-3 w-full justify-center" href="#contact" data-mobile-nav-link>Chat 24/7</a>
+                <a class="btn-pill btn-outline-on-dark mt-4 w-full justify-center" href="/#contact" data-mobile-nav-link>Hubungi</a>
+                <a class="btn-pill btn-outline-on-dark mt-3 w-full justify-center" href="/#contact" data-mobile-nav-link>Chat 24/7</a>
             </nav>
         </div>
     </div>
@@ -85,10 +84,10 @@
                 <div>
                     <div class="text-sm font-semibold">Menu</div>
                     <ul class="mt-3 space-y-2 text-sm text-white/70">
-                        <li><a class="hover:text-white" href="#fleet">Armada</a></li>
-                        <li><a class="hover:text-white" href="#services">Layanan</a></li>
-                        <li><a class="hover:text-white" href="#about">Tentang Kami</a></li>
-                        <li><a class="hover:text-white" href="#contact">Kontak</a></li>
+                        <li><a class="hover:text-white" href="/armada">Armada</a></li>
+                        <li><a class="hover:text-white" href="/#services">Layanan</a></li>
+                        <li><a class="hover:text-white" href="/#about">Tentang Kami</a></li>
+                        <li><a class="hover:text-white" href="/#contact">Kontak</a></li>
                     </ul>
                 </div>
                 <div>

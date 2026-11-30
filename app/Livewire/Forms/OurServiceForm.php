@@ -10,12 +10,14 @@ class OurServiceForm extends Form
     public $kodeour_service = '';
     public $title = '';
     public $description = '';
+    public $icon = '';
 
     public function rules()
     {
         return [
             'title' => 'required',
             'description' => 'required',
+            'icon' => 'nullable|string',
         ];
     }
 
@@ -30,6 +32,7 @@ class OurServiceForm extends Form
             $this->kodeour_service = $data->kodeour_service;
             $this->title = $data->title;
             $this->description = $data->description;
+            $this->icon = $data->icon ?? '';
         }
     }
 

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->uuid('kodeour_service')->primary();
             $table->string('title');
             $table->text('description');
+            $table->text('icon')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
