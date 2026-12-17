@@ -8,7 +8,17 @@ Route::livewire('/armada', 'pages-front::armada')->name('armada');
 Route::livewire('/armada/{slug}', 'pages-front::armada-detail')->name('armada_detail');
 Route::livewire('/booking/sukses/{kode_booking}', 'pages-front::booking-sukses')->name('booking_sukses');
 Route::livewire('/cek-booking', 'pages-front::cek-booking')->name('cek_booking');
+Route::livewire('/faq', 'pages-front::faq')->name('faq');
+Route::livewire('/syarat-ketentuan', 'pages-front::syarat-ketentuan')->name('syarat_ketentuan');
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['id', 'en'], true)) {
+        session(['locale' => $locale]);
+    }
 
+    return back();
+})->name('lang.switch');
+
+Route::redirect('/admin', '/admin/dashboard');
 Route::livewire('/admin/login', 'pages-admin::login')->name('admin_login');
 Route::prefix('/admin')->middleware('auth')->group(function () {
 
@@ -57,6 +67,12 @@ Route::prefix('/admin')->middleware('auth')->group(function () {
     Route::livewire('/testimoni/add', 'pages-admin::testimoni.ae')->name('testimoni_add');
     Route::livewire('/testimoni/edit/{id}', 'pages-admin::testimoni.ae')->name('testimoni_edit');
 
+    Route::livewire('/promo', 'pages-admin::promo.list')->name('promo_list');
+    Route::livewire('/promo/add', 'pages-admin::promo.ae')->name('promo_add');
+    Route::livewire('/promo/edit/{id}', 'pages-admin::promo.ae')->name('promo_edit');
 
+    Route::livewire('/faq', 'pages-admin::faq.list')->name('faq_list');
+    Route::livewire('/faq/add', 'pages-admin::faq.ae')->name('faq_add');
+    Route::livewire('/faq/edit/{id}', 'pages-admin::faq.ae')->name('faq_edit');
 });
 

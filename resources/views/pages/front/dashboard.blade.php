@@ -9,8 +9,17 @@ use Livewire\Component;
 
 new class extends Component
 {
+    public string $mulai = '';
+
+    public string $selesai = '';
+
+    public string $layanan = '';
+
     public function mount(): void
     {
+        $this->mulai = date('Y-m-d');
+        $this->selesai = date('Y-m-d', strtotime('+1 day'));
+
         $meta = new MetaTag;
         $meta->title = 'Perjalanan Nyaman dan Elegan di Pulau Dewata';
         $meta->url = url()->current();
@@ -23,6 +32,17 @@ new class extends Component
             'sewa alphard bali',
         ]);
         $meta->genMetaTag();
+    }
+
+    public function cariArmada(): void
+    {
+        $params = array_filter([
+            'mulai' => $this->mulai,
+            'selesai' => $this->selesai,
+            'layanan' => $this->layanan,
+        ]);
+
+        $this->redirect('/armada?'.http_build_query($params));
     }
 
     public function render()
@@ -93,20 +113,20 @@ new class extends Component
                     </div>
 
                     <!-- Hero Search Bar -->
-                    <form action="/armada" method="GET" class="mt-8 rounded-2xl bg-black/50 p-4 ring-1 ring-white/15 backdrop-blur">
+                    <form wire:submit="cariArmada" class="mt-8 rounded-2xl bg-black/50 p-4 ring-1 ring-white/15 backdrop-blur">
                         <div class="text-xs font-semibold uppercase tracking-wider text-white/75 mb-3">Cek Ketersediaan Armada Instan</div>
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
                             <div>
                                 <label class="block text-xs text-white/75 mb-1">Tanggal Mulai</label>
-                                <input type="date" name="mulai" value="{{ date('Y-m-d') }}" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
+                                <input type="date" wire:model="mulai" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
                             </div>
                             <div>
                                 <label class="block text-xs text-white/75 mb-1">Tanggal Selesai</label>
-                                <input type="date" name="selesai" value="{{ date('Y-m-d', strtotime('+1 day')) }}" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
+                                <input type="date" wire:model="selesai" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
                             </div>
                             <div>
                                 <label class="block text-xs text-white/75 mb-1">Layanan</label>
-                                <select name="layanan" class="w-full rounded-lg bg-zinc-900 border border-white/20 px-3 py-2 text-xs text-white">
+                                <select wire:model="layanan" class="w-full rounded-lg bg-zinc-900 border border-white/20 px-3 py-2 text-xs text-white">
                                     <option value="">Semua Layanan</option>
                                     <option value="lepas_kunci">Lepas Kunci</option>
                                     <option value="dengan_sopir">Dengan Sopir</option>
@@ -114,7 +134,7 @@ new class extends Component
                                 </select>
                             </div>
                             <div>
-                                <button type="submit" class="btn-pill btn-primary w-full justify-center py-2 text-xs">Cari Unit Ready</button>
+                                <button type="submit" class="btn-pill btn-primary w-full justify-center py-2 text-xs cursor-pointer">Cari Unit Ready</button>
                             </div>
                         </div>
                     </form>
@@ -430,8 +450,12 @@ new class extends Component
                             <div class="text-sm font-semibold">Reservasi</div>
                             <p class="mt-2 text-sm text-black/70">Kami akan bantu rekomendasi paket dan ketersediaan armada.</p>
 
-                            <a id="wa-link" class="btn-pill btn-aloe mt-5 w-full" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer">Chat WhatsApp Sekarang</a>
-                            <p class="mt-3 text-xs text-black/50">Nomor bantuan: +62 896-5276-4880</p>
+                            @php
+                                $ownerWaNum = preg_replace('/\D+/', '', (string) \App\Models\AppSettingModel::getVal('whatsapp_number', '6289652764880'));
+                                $ownerWaDisplay = '+'.$ownerWaNum;
+                            @endphp
+                            <a id="wa-link" class="btn-pill btn-aloe mt-5 w-full" href="https://wa.me/{{ $ownerWaNum }}" target="_blank" rel="noreferrer">Chat WhatsApp Sekarang</a>
+                            <p class="mt-3 text-xs text-black/50">Nomor bantuan: {{ $ownerWaDisplay }}</p>
                         </div>
 
                         <div class="mt-4 rounded-2xl border border-[var(--hairline-light)] bg-[var(--canvas-cream)] p-6">
@@ -439,7 +463,7 @@ new class extends Component
                             <div class="mt-3 space-y-2 text-sm text-black/70">
                                 <div>📍 Lokasi: Bali (pool terdekat akan kami informasikan)</div>
                                 <div>✉️ Email: info@blicatratransport.com</div>
-                                <div>☎️ WhatsApp: 0896-5276-4880</div>
+                                <div>☎️ WhatsApp: {{ $ownerWaDisplay }}</div>
                             </div>
                         </div>
                     </div>
@@ -448,10 +472,10 @@ new class extends Component
                         <div class="rounded-2xl overflow-hidden border border-[var(--hairline-light)] bg-[var(--canvas-cream)]">
                             <div class="h-72 sm:h-80 md:h-96">
                                 <iframe
-                                    class="w-full h-full"
-                                    src="https://maps.google.com/maps?q=Denpasar,Bali&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                                    class="w-full h-full border-0"
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=115.13%2C-8.74%2C115.29%2C-8.58&layer=mapnik&marker=-8.6705%2C115.2126"
                                     loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Lokasi Bli Catra Transport Denpasar Bali"
                                 ></iframe>
                             </div>
                         </div>

@@ -6,6 +6,7 @@ use App\Models\BookingModel;
 use App\Models\MobilModel;
 use App\Models\ZonaAntarJemputModel;
 use App\Services\AvailabilityService;
+use App\Services\PromoService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -149,7 +150,10 @@ new class extends Component
 
         $subtotalSewa = $tarif->harga_per_hari * $jumlahHari;
         $biayaAntarJemput = ($zonaJemput?->biaya_antar ?? 0) + ($zonaKembali?->biaya_jemput ?? 0);
-        $totalHarga = $subtotalSewa + $biayaAntarJemput;
+        $promoResult = app(PromoService::class)->calculate($subtotalSewa, $jumlahHari);
+        $diskonNominal = $promoResult['diskon_nominal'];
+        $appliedPromo = $promoResult['promo'];
+        $totalHarga = max(0, $subtotalSewa - $diskonNominal) + $biayaAntarJemput;
 
         $cleanWa = preg_replace('/\D+/', '', $this->no_wa);
         $kodeBooking = 'BCT-'.date('Ymd').'-'.strtoupper(Str::random(6));
@@ -179,7 +183,9 @@ new class extends Component
                     : ($this->lokasi_kembali_detail ?: $this->lokasi_jemput_detail),
                 'subtotal_sewa' => $subtotalSewa,
                 'biaya_antar_jemput' => $biayaAntarJemput,
-                'diskon_nominal' => 0,
+                'diskon_nominal' => $diskonNominal,
+                'promo_id' => $appliedPromo?->id,
+                'kode_promo' => $appliedPromo?->kode_promo,
                 'total_harga' => $totalHarga,
                 'tipe_bayar' => 'manual_wa',
                 'nominal_tagihan_awal' => 0,
@@ -192,6 +198,10 @@ new class extends Component
             ]);
 
             RateLimiter::hit($ipKey, 900);
+
+            if ($appliedPromo) {
+                $appliedPromo->increment('terpakai');
+            }
 
             $this->redirect('/booking/sukses/'.$booking->kode_booking);
         } catch (\Throwable $e) {
@@ -218,7 +228,10 @@ new class extends Component
 
         $subtotalSewa = ($selectedTarif?->harga_per_hari ?? 0) * $jumlahHari;
         $biayaAntarJemput = ($zonaJemput?->biaya_antar ?? 0) + ($zonaKembali?->biaya_jemput ?? 0);
-        $totalHarga = $subtotalSewa + $biayaAntarJemput;
+        $promoResult = app(PromoService::class)->calculate($subtotalSewa, $jumlahHari);
+        $diskonNominal = $promoResult['diskon_nominal'];
+        $promoLabel = $promoResult['promo_label'];
+        $totalHarga = max(0, $subtotalSewa - $diskonNominal) + $biayaAntarJemput;
 
         $paymentMode = (string) AppSettingModel::getVal('payment_mode', 'both');
         $dpType = (string) AppSettingModel::getVal('dp_type', 'percentage');
@@ -249,6 +262,8 @@ new class extends Component
             'availableCount' => $availableCount,
             'subtotalSewa' => $subtotalSewa,
             'biayaAntarJemput' => $biayaAntarJemput,
+            'diskonNominal' => $diskonNominal,
+            'promoLabel' => $promoLabel,
             'totalHarga' => $totalHarga,
             'waUrl' => $waUrl,
             'lepasKunciReqs' => $reqs,
@@ -405,15 +420,21 @@ new class extends Component
                     <!-- Rincian Harga -->
                     <div class="rounded-xl bg-zinc-50 p-4 space-y-2 text-sm border border-black/10">
                         <div class="flex justify-between">
-                            <span class="text-black/70">Sewa ({{ $jumlahHari }} hari)</span>
+                            <span class="text-black/70">{{ __('Sewa') }} ({{ $jumlahHari }} {{ __('hari') }})</span>
                             <span>Rp {{ number_format($subtotalSewa, 0, ',', '.') }}</span>
                         </div>
+                        @if ($diskonNominal > 0)
+                            <div class="flex justify-between text-emerald-700 font-medium">
+                                <span>{{ __('Hemat') }}: {{ $promoLabel }}</span>
+                                <span>-Rp {{ number_format($diskonNominal, 0, ',', '.') }}</span>
+                            </div>
+                        @endif
                         <div class="flex justify-between">
-                            <span class="text-black/70">Antar-Jemput</span>
+                            <span class="text-black/70">{{ __('Antar-Jemput') }}</span>
                             <span>Rp {{ number_format($biayaAntarJemput, 0, ',', '.') }}</span>
                         </div>
                         <div class="border-t border-black/10 pt-2 flex justify-between font-bold text-base">
-                            <span>Total Estimasi</span>
+                            <span>{{ __('Total Estimasi') }}</span>
                             <span>Rp {{ number_format($totalHarga, 0, ',', '.') }}</span>
                         </div>
                     </div>

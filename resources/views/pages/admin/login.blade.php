@@ -18,6 +18,8 @@ new class extends Component
 
         if (!Auth::attempt(['username' => $this->username, 'password' => $this->password], $this->remember)) {
             $this->addError('username', 'Username atau password salah.');
+
+            return;
         }
 
         session()->regenerate();

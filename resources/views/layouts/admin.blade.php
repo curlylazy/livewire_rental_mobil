@@ -59,6 +59,8 @@
                 <flux:sidebar.item icon="map-pin" wire:navigate.hover href="/admin/zona" :current="request()->is('admin/zona', 'admin/zona/*')">Zona Antar-Jemput</flux:sidebar.item>
                 <flux:sidebar.item icon="cog-6-tooth" wire:navigate.hover href="/admin/pengaturan" :current="request()->is('admin/pengaturan', 'admin/pengaturan/*')">Pengaturan</flux:sidebar.item>
                 <flux:sidebar.item icon="chat-bubble-bottom-center-text" wire:navigate.hover href="/admin/testimoni" :current="request()->is('admin/testimoni', 'admin/testimoni/*')">Testimoni</flux:sidebar.item>
+                <flux:sidebar.item icon="tag" wire:navigate.hover href="/admin/promo" :current="request()->is('admin/promo', 'admin/promo/*')">Promo & Diskon</flux:sidebar.item>
+                <flux:sidebar.item icon="question-mark-circle" wire:navigate.hover href="/admin/faq" :current="request()->is('admin/faq', 'admin/faq/*')">FAQ</flux:sidebar.item>
             </flux:sidebar.nav>
             <flux:sidebar.spacer />
 

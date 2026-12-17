@@ -20,6 +20,10 @@ new class extends Component
 
     public string $lepas_kunci_requirements_text = '';
 
+    public string $terms_id = '';
+
+    public string $terms_en = '';
+
     public function mount(): void
     {
         $this->payment_mode = (string) AppSettingModel::getVal('payment_mode', 'both');
@@ -27,6 +31,8 @@ new class extends Component
         $this->dp_value = (int) AppSettingModel::getVal('dp_value', 30);
         $this->payment_hold_minutes = (int) AppSettingModel::getVal('payment_hold_minutes', 60);
         $this->whatsapp_number = (string) AppSettingModel::getVal('whatsapp_number', '6289652764880');
+        $this->terms_id = (string) AppSettingModel::getVal('terms_id', '');
+        $this->terms_en = (string) AppSettingModel::getVal('terms_en', '');
 
         $reqs = json_decode((string) AppSettingModel::getVal('lepas_kunci_requirements', '[]'), true);
         if (! is_array($reqs) || empty($reqs)) {
@@ -56,6 +62,8 @@ new class extends Component
 
         $reqs = array_values(array_filter(array_map('trim', explode("\n", $this->lepas_kunci_requirements_text))));
         AppSettingModel::setVal('lepas_kunci_requirements', $reqs, 'booking');
+        AppSettingModel::setVal('terms_id', $this->terms_id, 'legal');
+        AppSettingModel::setVal('terms_en', $this->terms_en, 'legal');
 
         Flux::toast(heading: 'Berhasil', text: 'Pengaturan sistem disimpan.', variant: 'success');
     }
@@ -107,6 +115,18 @@ new class extends Component
             wire:model="lepas_kunci_requirements_text"
             label="Syarat Wajib Lepas Kunci (1 syarat per baris)"
             rows="4"
+        />
+
+        <flux:textarea
+            wire:model="terms_id"
+            label="Syarat & Ketentuan (Bahasa Indonesia)"
+            rows="5"
+        />
+
+        <flux:textarea
+            wire:model="terms_en"
+            label="Terms & Conditions (English - Opsional)"
+            rows="5"
         />
 
         <div class="pt-2">
