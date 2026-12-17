@@ -1,8 +1,10 @@
 <?php
 
 use App\Lib\MetaTag;
+use App\Models\GaleriModel;
 use App\Models\OurServiceModel;
 use App\Models\PaketModel;
+use App\Models\TestimoniModel;
 use Livewire\Component;
 
 new class extends Component
@@ -28,11 +30,15 @@ new class extends Component
         $pakets = PaketModel::orderBy('created_at', 'asc')->limit(3)->get();
         $previewArmada = $pakets->groupBy('tipe_mobil')->take(3);
         $services = OurServiceModel::orderBy('created_at', 'asc')->get();
+        $galeris = GaleriModel::orderBy('created_at', 'desc')->limit(6)->get();
+        $testimonis = TestimoniModel::orderBy('created_at', 'desc')->limit(6)->get();
 
         return $this->view([
             'pakets' => $pakets,
             'previewArmada' => $previewArmada,
             'services' => $services,
+            'galeris' => $galeris,
+            'testimonis' => $testimonis,
         ])
             ->layout('layouts.front');
     }
@@ -50,7 +56,7 @@ new class extends Component
                 src="{{ asset('images/banner.png') }}"
                 alt="Foto mobil mewah"
             />
-            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/35"></div>
         </div>
 
         <!-- Content layer -->
@@ -90,7 +96,7 @@ new class extends Component
 
                         <div class="mt-5 grid gap-3">
                             @forelse ($previewArmada as $tipe => $items)
-                                <a href="#fleet" class="group flex items-center justify-between rounded-xl bg-white/5 p-4 hover:bg-white/10 transition">
+                                <a href="/armada?kategori={{ urlencode($tipe) }}" class="group flex items-center justify-between rounded-xl bg-white/5 p-4 hover:bg-white/10 transition">
                                     <div>
                                         <div class="text-sm font-semibold">{{ $tipe }}</div>
                                         <div class="mt-1 text-xs text-white/70">{{ $items->pluck('mobil')->take(3)->implode(', ') }}</div>
@@ -180,7 +186,15 @@ new class extends Component
                             </div>
 
                             <div class="px-6 pb-6">
-                                <a class="btn-pill btn-outline-on-light w-full" href="#contact">Booking Sekarang</a>
+                                @php
+                                    $waText = urlencode("Halo Bli Catra Transport, saya tertarik untuk booking armada {$paket->merk} {$paket->mobil}.");
+                                @endphp
+                                <a
+                                    class="btn-pill btn-outline-on-light w-full"
+                                    href="https://wa.me/6289652764880?text={{ $waText }}"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >Booking Sekarang</a>
                             </div>
                         </article>
                     @empty
@@ -289,6 +303,87 @@ new class extends Component
                 </div>
             </div>
         </section>
+
+        @if (false)
+        <!-- Galeri -->
+        <section id="galeri" class="bg-[var(--canvas-light)] border-t border-[var(--hairline-light)]">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-2">
+                            <span class="h-2.5 w-2.5 rounded-full bg-[var(--aloe-10)]"></span>
+                            <span class="text-sm font-semibold">Galeri</span>
+                        </div>
+                        <h2 class="mt-4 text-4xl sm:text-5xl font-medium">Dokumentasi Perjalanan</h2>
+                        <p class="mt-3 max-w-2xl text-sm sm:text-base text-black/70">
+                            Momen perjalanan pelanggan bersama armada terbaik kami di berbagai destinasi Bali.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    @forelse ($galeris as $galeri)
+                        <figure class="group overflow-hidden rounded-2xl border border-[var(--hairline-light)] bg-[var(--canvas-cream)]">
+                            <div class="aspect-[4/3] overflow-hidden">
+                                <img
+                                    class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                    src="{{ asset('storage/image/thumb/' . $galeri->gambar) }}"
+                                    alt="{{ $galeri->nama ?? 'Dokumentasi perjalanan Bli Catra Transport' }}"
+                                    loading="lazy"
+                                />
+                            </div>
+                            @if (! empty($galeri->nama))
+                                <figcaption class="px-5 py-3 text-sm font-medium text-black/80">{{ $galeri->nama }}</figcaption>
+                            @endif
+                        </figure>
+                    @empty
+                        <div class="sm:col-span-2 lg:col-span-3 rounded-2xl border border-[var(--hairline-light)] bg-[var(--canvas-cream)] p-8 text-center text-sm text-black/60">
+                            Belum ada dokumentasi galeri yang ditambahkan.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimoni -->
+        <section id="testimoni" class="bg-[var(--canvas-cream)] border-t border-[var(--hairline-light)]">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+                <div>
+                    <div class="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-2">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[var(--aloe-10)]"></span>
+                        <span class="text-sm font-semibold">Testimoni</span>
+                    </div>
+                    <h2 class="mt-4 text-4xl sm:text-5xl font-medium">Kata Pelanggan Kami</h2>
+                    <p class="mt-3 max-w-2xl text-sm sm:text-base text-black/70">
+                        Pengalaman nyata wisatawan dan tamu yang menggunakan layanan kami di Bali.
+                    </p>
+                </div>
+
+                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @forelse ($testimonis as $testimoni)
+                        <article class="flex flex-col justify-between rounded-2xl border border-[var(--hairline-light)] bg-white p-6">
+                            <p class="text-sm sm:text-base leading-relaxed text-black/80">
+                                “{{ $testimoni->isi }}”
+                            </p>
+                            <div class="mt-6 flex items-center justify-between border-t border-[var(--hairline-light)] pt-4">
+                                <div>
+                                    <div class="text-sm font-semibold text-black">{{ $testimoni->nama }}</div>
+                                    @if (! empty($testimoni->alamat))
+                                        <div class="text-xs text-black/60">{{ $testimoni->alamat }}</div>
+                                    @endif
+                                </div>
+                                <span class="rounded-full bg-[var(--aloe-10)] px-3 py-1 text-xs font-medium text-black">Terverifikasi</span>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-[var(--hairline-light)] bg-white p-8 text-center text-sm text-black/60">
+                            Belum ada testimoni pelanggan saat ini.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+        </section>
+        @endif
 
         <!-- Contact -->
         <section id="contact" class="bg-[var(--canvas-light)]">

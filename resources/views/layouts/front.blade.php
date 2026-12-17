@@ -19,7 +19,7 @@
 <body class="bg-[var(--canvas-night)] text-[var(--on-primary)]">
 
     <!-- Nav Dark (canvas-night) -->
-    <header class="bg-[var(--canvas-night)]">
+    <header class="sticky top-0 z-30 bg-black/40 ring-1 ring-white/10 backdrop-blur">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="flex h-16 items-center justify-between">
                 <a href="/" class="font-semibold tracking-wide text-lg">Bli Catra Transport</a>
@@ -34,7 +34,7 @@
 
                 <div class="flex items-center gap-3">
                     <a class="btn-pill btn-outline-on-dark hidden sm:inline-flex" href="/#contact">Hubungi</a>
-                    <a class="btn-pill btn-outline-on-dark" href="/#contact">Chat 24/7</a>
+                    <a class="btn-pill btn-outline-on-dark" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer">Chat 24/7</a>
                     <button
                         id="mobileMenuButton"
                         class="md:hidden text-white/90"
@@ -65,7 +65,7 @@
                 <a class="rounded-lg px-3 py-3 text-sm hover:bg-white/10" href="/#contact" data-mobile-nav-link>Kontak</a>
                 <div class="mt-3 h-px bg-white/10"></div>
                 <a class="btn-pill btn-outline-on-dark mt-4 w-full justify-center" href="/#contact" data-mobile-nav-link>Hubungi</a>
-                <a class="btn-pill btn-outline-on-dark mt-3 w-full justify-center" href="/#contact" data-mobile-nav-link>Chat 24/7</a>
+                <a class="btn-pill btn-outline-on-dark mt-3 w-full justify-center" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer" data-mobile-nav-link>Chat 24/7</a>
             </nav>
         </div>
     </div>
@@ -109,7 +109,7 @@
 
     <!-- Floating WhatsApp -->
     <div class="wa-float">
-        <a class="btn-pill btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer" aria-label="Chat WhatsApp 24/7">
+        <a class="btn-pill btn-aloe border border-black/15 shadow-lg" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer" aria-label="Chat WhatsApp 24/7">
             <span class="mr-2">💬</span> WhatsApp 24/7
         </a>
     </div>
