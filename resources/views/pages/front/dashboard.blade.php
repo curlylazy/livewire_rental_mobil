@@ -2,8 +2,8 @@
 
 use App\Lib\MetaTag;
 use App\Models\GaleriModel;
+use App\Models\MobilModel;
 use App\Models\OurServiceModel;
-use App\Models\PaketModel;
 use App\Models\TestimoniModel;
 use Livewire\Component;
 
@@ -27,14 +27,24 @@ new class extends Component
 
     public function render()
     {
-        $pakets = PaketModel::orderBy('created_at', 'asc')->limit(3)->get();
-        $previewArmada = $pakets->groupBy('tipe_mobil')->take(3);
+        $mobils = MobilModel::query()
+            ->where('is_active', true)
+            ->with(['tarifs' => fn ($q) => $q->where('is_active', true)->orderBy('harga_per_hari')])
+            ->orderBy('created_at', 'asc')
+            ->limit(3)
+            ->get();
+        $previewArmada = MobilModel::query()
+            ->where('is_active', true)
+            ->orderBy('created_at', 'asc')
+            ->get()
+            ->groupBy('tipe_mobil')
+            ->take(3);
         $services = OurServiceModel::orderBy('created_at', 'asc')->get();
         $galeris = GaleriModel::orderBy('created_at', 'desc')->limit(6)->get();
         $testimonis = TestimoniModel::orderBy('created_at', 'desc')->limit(6)->get();
 
         return $this->view([
-            'pakets' => $pakets,
+            'mobils' => $mobils,
             'previewArmada' => $previewArmada,
             'services' => $services,
             'galeris' => $galeris,
@@ -74,13 +84,40 @@ new class extends Component
                     </p>
 
                     <div class="mt-7 flex flex-col sm:flex-row gap-3">
-                        <a class="btn-pill btn-outline-on-dark" href="#fleet">Lihat Armada</a>
+                        <a class="btn-pill btn-outline-on-dark" href="/armada">Lihat Armada</a>
                         <a
                             class="btn-pill btn-primary"
                             href="#contact"
                             onclick="document.getElementById('wa-link').click(); return false;"
                         >Chat via WhatsApp 24/7</a>
                     </div>
+
+                    <!-- Hero Search Bar -->
+                    <form action="/armada" method="GET" class="mt-8 rounded-2xl bg-black/50 p-4 ring-1 ring-white/15 backdrop-blur">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-white/75 mb-3">Cek Ketersediaan Armada Instan</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs text-white/75 mb-1">Tanggal Mulai</label>
+                                <input type="date" name="mulai" value="{{ date('Y-m-d') }}" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-white/75 mb-1">Tanggal Selesai</label>
+                                <input type="date" name="selesai" value="{{ date('Y-m-d', strtotime('+1 day')) }}" min="{{ date('Y-m-d') }}" class="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-xs text-white" required />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-white/75 mb-1">Layanan</label>
+                                <select name="layanan" class="w-full rounded-lg bg-zinc-900 border border-white/20 px-3 py-2 text-xs text-white">
+                                    <option value="">Semua Layanan</option>
+                                    <option value="lepas_kunci">Lepas Kunci</option>
+                                    <option value="dengan_sopir">Dengan Sopir</option>
+                                    <option value="all_in">All-in (Sopir + BBM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="submit" class="btn-pill btn-primary w-full justify-center py-2 text-xs">Cari Unit Ready</button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
 
                 <!-- Fleet preview -->
@@ -99,7 +136,7 @@ new class extends Component
                                 <a href="/armada?kategori={{ urlencode($tipe) }}" class="group flex items-center justify-between rounded-xl bg-white/5 p-4 hover:bg-white/10 transition">
                                     <div>
                                         <div class="text-sm font-semibold">{{ $tipe }}</div>
-                                        <div class="mt-1 text-xs text-white/70">{{ $items->pluck('mobil')->take(3)->implode(', ') }}</div>
+                                        <div class="mt-1 text-xs text-white/70">{{ $items->pluck('nama_mobil')->take(3)->implode(', ') }}</div>
                                     </div>
                                     <span class="text-white/80">→</span>
                                 </a>
@@ -140,44 +177,40 @@ new class extends Component
                 </div>
 
                 <div class="mt-10 grid gap-6 lg:grid-cols-3">
-                    @forelse ($pakets as $paket)
+                    @forelse ($mobils as $mobil)
                         @php
-                            $fasilitas = is_array($paket->fasilitas) ? $paket->fasilitas : (json_decode($paket->fasilitas ?? '[]', true) ?: []);
+                            $fasilitas = is_array($mobil->fasilitas) ? $mobil->fasilitas : [];
+                            $minHarga = $mobil->tarifs->min('harga_per_hari');
                             $isCream = $loop->odd;
                         @endphp
                         <article class="flex flex-col justify-between rounded-2xl border border-[var(--hairline-light)] {{ $isCream ? 'bg-[var(--canvas-cream)]' : 'bg-white' }} overflow-hidden">
                             <div>
-                                @if ($paket->gambar)
-                                    <div class="relative">
-                                        <img
-                                            class="h-48 w-full object-cover"
-                                            src="{{ asset('storage/image/thumb/' . $paket->gambar) }}"
-                                            alt="{{ $paket->merk }} {{ $paket->mobil }}"
-                                            loading="lazy"
-                                        />
-                                        <div class="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1 text-xs text-white">{{ $paket->tipe_mobil }}</div>
-                                    </div>
-                                @endif
+                                <div class="relative">
+                                    <img
+                                        class="h-48 w-full object-cover"
+                                        src="{{ $mobil->gambar_utama ? asset('storage/' . $mobil->gambar_utama) : asset('images/banner.png') }}"
+                                        alt="{{ $mobil->merk }} {{ $mobil->nama_mobil }}"
+                                        loading="lazy"
+                                    />
+                                    <div class="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1 text-xs text-white">{{ $mobil->tipe_mobil }}</div>
+                                </div>
                                 <div class="p-6">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xs font-medium text-black/60">{{ $paket->merk }}</span>
-                                        @if (! $paket->gambar)
-                                            <span class="rounded-full bg-black/80 px-3 py-1 text-xs text-white">{{ $paket->tipe_mobil }}</span>
-                                        @endif
+                                        <span class="text-xs font-medium text-black/60">{{ $mobil->merk }}</span>
+                                        <span class="text-xs text-black/55">{{ $mobil->kapasitas_penumpang }} Kursi • {{ $mobil->transmisi }}</span>
                                     </div>
 
-                                    <h3 class="mt-2 text-xl font-semibold">{{ $paket->mobil }}</h3>
+                                    <h3 class="mt-2 text-xl font-semibold">{{ $mobil->nama_mobil }}</h3>
                                     <div class="mt-2 text-2xl font-semibold text-black">
-                                        Rp {{ number_format((float) $paket->harga, 0, ',', '.') }}
+                                        @if ($minHarga)
+                                            <span class="text-xs font-normal text-black/55 block">Mulai dari</span>
+                                            Rp {{ number_format((float) $minHarga, 0, ',', '.') }}<span class="text-xs font-normal text-black/55">/hari</span>
+                                        @else
+                                            <span class="text-base font-medium text-black/60">Hubungi Admin</span>
+                                        @endif
                                     </div>
 
                                     <div class="mt-4 flex flex-wrap gap-2">
-                                        <span class="rounded-full {{ $paket->isDriver ? 'bg-[var(--aloe-10)]' : 'bg-black/5' }} px-3 py-1 text-xs font-medium">
-                                            {{ $paket->isDriver ? 'Termasuk Driver' : 'Lepas Kunci' }}
-                                        </span>
-                                        @if ($paket->isFuel)
-                                            <span class="rounded-full bg-[var(--aloe-10)] px-3 py-1 text-xs font-medium">Termasuk BBM</span>
-                                        @endif
                                         @foreach ($fasilitas as $item)
                                             <span class="rounded-full {{ $isCream ? 'bg-[var(--aloe-10)]' : 'bg-black/5' }} px-3 py-1 text-xs font-medium">{{ $item }}</span>
                                         @endforeach
@@ -186,15 +219,10 @@ new class extends Component
                             </div>
 
                             <div class="px-6 pb-6">
-                                @php
-                                    $waText = urlencode("Halo Bli Catra Transport, saya tertarik untuk booking armada {$paket->merk} {$paket->mobil}.");
-                                @endphp
                                 <a
-                                    class="btn-pill btn-outline-on-light w-full"
-                                    href="https://wa.me/6289652764880?text={{ $waText }}"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >Booking Sekarang</a>
+                                    class="btn-pill btn-outline-on-light w-full justify-center"
+                                    href="/armada/{{ $mobil->slug }}"
+                                >Pilih & Cek Harga →</a>
                             </div>
                         </article>
                     @empty

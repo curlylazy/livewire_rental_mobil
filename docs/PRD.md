@@ -9,28 +9,29 @@ Dokumen ini menjadi *Single Source of Truth* untuk pengembangan website **Bli Ca
 ### Masalah Penyewa (Customer Pain Points)
 | Kebiasaan / Masalah | Solusi di Website |
 |---|---|
-| Cari cepat lewat HP, malas bikin akun/login, ingin langsung tahu mobil *ready* atau tidak | **Hero Search Bar** (filter tanggal & layanan) + **Guest Booking** tanpa login |
-| Sebagian ingin langsung kunci unit & bayar, sebagian masih ingin tanya/nego dulu via WA | **Dual-Track Booking**: *Booking Langsung di Web (Midtrans)* **atau** *Booking Manual via Smart WhatsApp* |
-| Takut *hidden cost* (antar-jemput bandara/hotel, sopir, BBM, *overtime*, kebijakan batal) | **Kalkulator Harga Transparan** (rincian tarif, zona antar-jemput, *include/exclude*, *overtime*, dan S&K jelas) |
+| Cari cepat lewat HP, malas bikin akun/login, ingin langsung tahu mobil *ready* atau tidak | **Hero Search Bar** (filter tanggal & layanan) + **Guest Inquiry** tanpa login |
+| Suka konfirmasi langsung lewat WhatsApp, tapi malas ketik ulang detail & shareloc | **Smart WhatsApp Booking (Inquiry + WA)**: isi data singkat, pilih ambil/antar + Pin Maps (auto-deteksi zona), otomatis tersimpan di admin & lanjut WA terstruktur |
+| Takut *hidden cost* (antar-jemput bandara/hotel, sopir, BBM, *overtime*, kebijakan batal) | **Kalkulator Harga Transparan** (rincian tarif, opsi ambil di lokasi gratis vs antar, zona otomatis, *include/exclude*, *overtime*, dan S&K jelas) |
 | Ragu upload foto KTP ke website asing (takut penyalahgunaan data) | **Tanpa upload KTP di web** — verifikasi KTP/SIM fisik dilakukan langsung saat serah terima kunci |
-| Ingin kepastian setelah bayar DP (plat mobil berapa, siapa sopirnya, sisa tagihan berapa) | **Halaman Cek Status Booking & E-Voucher** cukup pakai Kode Booking + No. WA |
+| Ingin kepastian setelah deal di WA (plat mobil berapa, siapa sopirnya, sisa tagihan berapa) | **Halaman Cek Status Booking & E-Voucher** cukup pakai Kode Booking + No. WA |
 | Wisatawan sewa 3–7 hari terbiasa minta diskon; banyak juga turis asing di Bali | **Diskon Otomatis Long-Stay / Kode Promo** + **Multi-bahasa (ID / EN)** |
 
 ### Masalah Pemilik Rental (Owner Pain Points)
 | Masalah Operasional | Solusi di Panel Admin |
 |---|---|
-| *Fake booking* (iseng pesan di web lalu menghilang, unit jadi terkunci) | **Midtrans Snap + Hold Sementara** — unit hanya terkunci permanen setelah DP/Lunas masuk, otomatis *release* jika *expired* |
-| Pesanan offline (WA/telepon) bentrok dengan pesanan web (*double booking*) | **Input Booking Offline** + **Kalender Timeline per Unit Fisik (Plat Nomor)** |
+| *Fake booking* / spam kunci unit tanpa bayar | **Sistem Inquiry (`status = inquiry`)** — unit fisik tidak terkunci otomatis; admin baru mengunci plat nomor saat tamu benar-benar *deal* di WA |
+| Harus ketik ulang data tamu yang masuk dari WA | Data dari website sudah tersimpan sebagai **Inquiry / Lead** — kalau *deal* di WA, admin tinggal klik **Konfirmasi & Pilih Plat Nomor** |
+| Pesanan offline (WA/telepon) bentrok dengan ketersediaan di web (*double booking*) | **Input Booking Offline** + **Kalender Timeline per Unit Fisik (Plat Nomor)** |
 | Bingung plat nomor mana sedang dipakai siapa atau sedang servis | Pemisahan **Master Mobil**, **Unit Fisik (Plat Nomor + Status)**, dan **Variasi Tarif** |
 | Sengketa baret/lecet & posisi BBM saat mobil kembali | **Checklist Serah Terima** (catat verifikasi KTP/SIM, KM, bar BBM, foto kondisi keluar & kembali) |
-| Kebijakan DP/Lunas & biaya antar-jemput bisa berubah-ubah | **Pengaturan Sistem Fleksibel** di Admin (mode DP/Lunas, % atau nominal DP, zona biaya) |
 
 ---
 
 ## 2. Arsitektur Teknis & Konvensi Kode
 
 - **Stack**: PHP `^8.3`, Laravel `^13.8`, Livewire `^4.3` (Single File Components), Livewire Flux `^2.15`, Spatie Laravel Permission `^8.1`, Intervention Image `^4.1`.
-- **Payment Gateway**: **Midtrans Snap** (QRIS, Virtual Account, GoPay/ShopeePay, Kartu Kredit — mendukung mode Sandbox untuk development).
+- **Peta & Lokasi**: **Leaflet + OpenStreetMap (Nominatim)** (gratis tanpa API key) untuk Pin Maps, *reverse geocoding* alamat otomatis, dan deteksi zona otomatis.
+- **Alur Pemesanan**: **Inquiry / Lead di Database + Konfirmasi Manual via WhatsApp** (tanpa Payment Gateway otomatis).
 - **Konvensi Wajib di Repository Ini**:
   1. **Model PHP 8 Attributes**: Gunakan `#[Table(...)]`, `#[Unguarded]` / `#[Fillable]`, dll. dari `Illuminate\Database\Eloquent\Attributes` (tanpa properti klasik `$table`, `$primaryKey`, `$guarded`).
   2. **Import Trait**: Semua trait (`HasFactory`, `HasUuids`, `SoftDeletes`) di-import di bagian atas file, gunakan nama singkat di dalam class.
@@ -41,32 +42,29 @@ Dokumen ini menjadi *Single Source of Truth* untuk pengembangan website **Bli Ca
 
 ## 3. Workflow Utama (End-to-End)
 
-### 3.1 Alur Dual-Track Booking Pengunjung
+### 3.1 Alur Booking Pengunjung (Inquiry + Smart WhatsApp)
 
 ```mermaid
 flowchart TD
     A["Pengunjung buka Web (Home / Armada)"] --> B["Pilih Tanggal Mulai, Tanggal Selesai & Layanan"]
-    B --> C["Sistem cek Unit Fisik ready & tidak bentrok jadwal"]
-    C --> D["Tampilkan Mobil Tersedia & Variasi Tarif"]
-    D --> E["Buka Detail Mobil & Pilih Variasi Tarif + Zona Antar-Jemput"]
-    E --> F{"Pilih Jalur Booking"}
-    F -->|"Booking Manual via WA"| G["Buka WhatsApp dengan pesan terstruktur (Mobil, Tanggal, Tarif, Estimasi)"]
-    F -->|"Booking Langsung di Web"| H["Isi Form Guest Booking (Nama, WA, Alamat Jemput, Centang S&K)"]
-    H --> I["Sistem buat Booking (status: pending_payment) & Hold Unit sementara"]
-    I --> J["Buka Midtrans Snap (Bayar DP / Lunas sesuai pengaturan)"]
-    J -->|"Pembayaran Sukses (Webhook)"| K["Status: confirmed & Unit Terkunci Permanen"]
-    J -->|"Expired / Batal (Webhook)"| L["Status: expired & Hold Unit Dilepas"]
-    K --> M["Tampilkan Kode Booking + E-Voucher"]
+    B --> C["Sistem cek Unit Fisik ready & tidak bentrok jadwal confirmed/ongoing"]
+    C --> D["Buka Detail Mobil & Pilih Variasi Tarif + Ambil Lokasi / Antar + Pin Maps"]
+    D --> E["Isi Form Singkat (Nama, WA, Alamat/Pin, Centang S&K)"]
+    E --> F["Simpan ke DB sebagai Inquiry (status: inquiry, unit belum terkunci)"]
+    F --> G["Halaman Sukses + Kode Booking + Tombol Lanjut ke WhatsApp Admin"]
+    G --> H["Admin terima chat WA lengkap (Kode, Mobil, Tanggal, Link Maps, Total)"]
+    H -->|"Deal di WA"| I["Admin klik Konfirmasi & Pilih Plat Nomor (status: confirmed, unit terkunci)"]
+    H -->|"Batal / Tidak Lanjut"| J["Admin ubah status: cancelled (unit tidak pernah terblokir)"]
 ```
 
 ### 3.2 Siklus Status Booking
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending_payment : "Submit Booking Web"
+    [*] --> inquiry : "Submit Inquiry dari Web"
     [*] --> confirmed : "Input Booking Offline (Admin)"
-    pending_payment --> confirmed : "Webhook Midtrans: settlement/capture"
-    pending_payment --> expired : "Webhook Midtrans: expire/cancel"
+    inquiry --> confirmed : "Admin Konfirmasi & Alokasi Unit Fisik (Plat)"
+    inquiry --> cancelled : "Tamu Batal / Tidak Lanjut"
     confirmed --> ongoing : "Serah Terima Kunci + Verifikasi KTP/SIM + Checklist Keluar"
     confirmed --> cancelled : "Dibatalkan Admin / Penyewa"
     ongoing --> completed : "Mobil Kembali + Checklist Kembali + Pelunasan Sisa"
@@ -353,6 +351,6 @@ Memaksimalkan tingkat konversi penyewa (baik wisatawan lokal maupun turis asing 
 | Fase | Fokus Utama | Hasil yang Langsung Bisa Dipakai |
 |---|---|---|
 | **Fase 1** | Master Mobil, Unit Fisik, Variasi Tarif, Zona, Pengaturan | Admin sudah bisa input data armada lengkap, plat nomor, variasi harga, & aturan DP |
-| **Fase 2** | Hero Search, Cek Ketersediaan, Dual-Track Booking, Midtrans Snap | Pengunjung sudah bisa cek tanggal kosong, booking langsung bayar QRIS/VA, atau via Smart WA |
+| **Fase 2** | Hero Search, Cek Ketersediaan, Pin Maps + Auto-Zona, Inquiry + Smart WA | Pengunjung bisa cek tanggal kosong, hitung biaya + pin peta, kirim inquiry yang tercatat di admin & lanjut WA |
 | **Fase 3** | Kalender Unit, Booking Offline, Checklist Serah Terima, Cek Status | Pemilik bisa kelola booking online+offline anti bentrok; penyewa dapat E-Voucher |
 | **Fase 4** | Diskon Long-Stay/Promo, FAQ & S&K Dinamis, Multi-bahasa (ID/EN) | Website siap penuh untuk wisatawan lokal & mancanegara di Bali |

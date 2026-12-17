@@ -32,7 +32,8 @@
 
 {{-- Refactored Code using Flux UI --}}
 <div
-    wire:loading.flex
+    wire:loading.delay.flex
+    style="display: none;"
     class="fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm"
 >
     <flux:card class="flex flex-col items-center gap-3 px-10 py-7 shadow-lg">

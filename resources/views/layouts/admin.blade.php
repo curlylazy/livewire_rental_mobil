@@ -47,16 +47,16 @@
             </flux:sidebar.header>
             <flux:sidebar.search placeholder="Search..." />
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="home" wire:navigate href="/admin/dashboard" :current="request()->is('admin/dashboard')">Dashboard</flux:sidebar.item>
-                <flux:sidebar.item icon="users" wire:navigate href="/admin/user" :current="request()->is('admin/user', 'admin/user/*')">User</flux:sidebar.item>
-                <flux:sidebar.item icon="photo" wire:navigate href="/admin/galeri" :current="request()->is('admin/galeri', 'admin/galeri/*')">Galeri</flux:sidebar.item>
-                <flux:sidebar.item icon="wrench-screwdriver" wire:navigate href="/admin/our-service" :current="request()->is('admin/our-service', 'admin/our-service/*')">Our Service</flux:sidebar.item>
-                <flux:sidebar.item icon="briefcase" wire:navigate href="/admin/paket" :current="request()->is('admin/paket', 'admin/paket/*')">Paket</flux:sidebar.item>
-                <flux:sidebar.item icon="truck" wire:navigate href="/admin/mobil" :current="request()->is('admin/mobil', 'admin/mobil/*')">Master Mobil</flux:sidebar.item>
-                <flux:sidebar.item icon="key" wire:navigate href="/admin/unit" :current="request()->is('admin/unit', 'admin/unit/*')">Unit Fisik</flux:sidebar.item>
-                <flux:sidebar.item icon="map-pin" wire:navigate href="/admin/zona" :current="request()->is('admin/zona', 'admin/zona/*')">Zona Antar-Jemput</flux:sidebar.item>
-                <flux:sidebar.item icon="cog-6-tooth" wire:navigate href="/admin/pengaturan" :current="request()->is('admin/pengaturan', 'admin/pengaturan/*')">Pengaturan</flux:sidebar.item>
-                <flux:sidebar.item icon="chat-bubble-bottom-center-text" wire:navigate href="/admin/testimoni" :current="request()->is('admin/testimoni', 'admin/testimoni/*')">Testimoni</flux:sidebar.item>
+                <flux:sidebar.item icon="home" wire:navigate.hover href="/admin/dashboard" :current="request()->is('admin/dashboard')">Dashboard</flux:sidebar.item>
+                <flux:sidebar.item icon="users" wire:navigate.hover href="/admin/user" :current="request()->is('admin/user', 'admin/user/*')">User</flux:sidebar.item>
+                <flux:sidebar.item icon="photo" wire:navigate.hover href="/admin/galeri" :current="request()->is('admin/galeri', 'admin/galeri/*')">Galeri</flux:sidebar.item>
+                <flux:sidebar.item icon="wrench-screwdriver" wire:navigate.hover href="/admin/our-service" :current="request()->is('admin/our-service', 'admin/our-service/*')">Our Service</flux:sidebar.item>
+                <flux:sidebar.item icon="briefcase" wire:navigate.hover href="/admin/paket" :current="request()->is('admin/paket', 'admin/paket/*')">Paket</flux:sidebar.item>
+                <flux:sidebar.item icon="truck" wire:navigate.hover href="/admin/mobil" :current="request()->is('admin/mobil', 'admin/mobil/*')">Master Mobil</flux:sidebar.item>
+                <flux:sidebar.item icon="key" wire:navigate.hover href="/admin/unit" :current="request()->is('admin/unit', 'admin/unit/*')">Unit Fisik</flux:sidebar.item>
+                <flux:sidebar.item icon="map-pin" wire:navigate.hover href="/admin/zona" :current="request()->is('admin/zona', 'admin/zona/*')">Zona Antar-Jemput</flux:sidebar.item>
+                <flux:sidebar.item icon="cog-6-tooth" wire:navigate.hover href="/admin/pengaturan" :current="request()->is('admin/pengaturan', 'admin/pengaturan/*')">Pengaturan</flux:sidebar.item>
+                <flux:sidebar.item icon="chat-bubble-bottom-center-text" wire:navigate.hover href="/admin/testimoni" :current="request()->is('admin/testimoni', 'admin/testimoni/*')">Testimoni</flux:sidebar.item>
             </flux:sidebar.nav>
             <flux:sidebar.spacer />
 

@@ -25,13 +25,20 @@ class RentalFase1Seeder extends Seeder
             'Verifikasi dokumen dilakukan langsung saat serah terima unit',
         ], 'booking');
 
-        // 2. Zona Antar-Jemput Bali
+        // 2. Zona Antar-Jemput Bali (per Kecamatan)
         $zonas = [
-            ['nama_zona' => 'Bandara Ngurah Rai', 'biaya_antar' => 0, 'biaya_jemput' => 0],
-            ['nama_zona' => 'Kuta / Seminyak / Legian', 'biaya_antar' => 0, 'biaya_jemput' => 0],
-            ['nama_zona' => 'Canggu / Kerobokan', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
-            ['nama_zona' => 'Nusa Dua / Jimbaran / Uluwatu', 'biaya_antar' => 75000, 'biaya_jemput' => 75000],
-            ['nama_zona' => 'Ubud / Gianyar', 'biaya_antar' => 100000, 'biaya_jemput' => 100000],
+            ['nama_zona' => 'Kuta (Bandara / Seminyak / Legian)', 'biaya_antar' => 0, 'biaya_jemput' => 0],
+            ['nama_zona' => 'Kuta Utara (Canggu / Kerobokan)', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
+            ['nama_zona' => 'Kuta Selatan (Jimbaran / Nusa Dua / Uluwatu)', 'biaya_antar' => 75000, 'biaya_jemput' => 75000],
+            ['nama_zona' => 'Denpasar Selatan (Sanur)', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
+            ['nama_zona' => 'Denpasar Barat', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
+            ['nama_zona' => 'Denpasar Timur', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
+            ['nama_zona' => 'Denpasar Utara', 'biaya_antar' => 50000, 'biaya_jemput' => 50000],
+            ['nama_zona' => 'Mengwi', 'biaya_antar' => 75000, 'biaya_jemput' => 75000],
+            ['nama_zona' => 'Ubud', 'biaya_antar' => 100000, 'biaya_jemput' => 100000],
+            ['nama_zona' => 'Sukawati', 'biaya_antar' => 75000, 'biaya_jemput' => 75000],
+            ['nama_zona' => 'Gianyar', 'biaya_antar' => 100000, 'biaya_jemput' => 100000],
+            ['nama_zona' => 'Tabanan', 'biaya_antar' => 125000, 'biaya_jemput' => 125000],
         ];
 
         foreach ($zonas as $z) {
