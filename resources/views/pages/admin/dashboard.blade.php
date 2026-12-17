@@ -1,28 +1,31 @@
 <?php
 
-use App\Models\PaketModel;
-use App\Models\OurServiceModel;
-use App\Models\GaleriModel;
+use App\Models\BookingModel;
+use App\Models\MobilModel;
+use App\Models\MobilUnitModel;
 use App\Models\TestimoniModel;
-use Illuminate\Support\Str;
 use Livewire\Component;
 
 new class extends Component
 {
+    public $pageTitle = 'Beranda';
 
-    public $pageTitle = "Beranda";
-    public $jmlPaket = 0;
-    public $jmlLayanan = 0;
-    public $jmlGaleri = 0;
-    public $jmlTestimoni = 0;
+    public $jmlBooking = 0;
+
+    public $jmlMobil = 0;
+
+    public $jmlUnitReady = 0;
+
+    public $jmlBookingAktif = 0;
+
     public $recentTestimonials;
 
     public function mount()
     {
-        $this->jmlPaket = PaketModel::count();
-        $this->jmlLayanan = OurServiceModel::count();
-        $this->jmlGaleri = GaleriModel::count();
-        $this->jmlTestimoni = TestimoniModel::count();
+        $this->jmlBooking = BookingModel::count();
+        $this->jmlMobil = MobilModel::count();
+        $this->jmlUnitReady = MobilUnitModel::where('status', 'ready')->count();
+        $this->jmlBookingAktif = BookingModel::whereIn('status', ['confirmed', 'ongoing'])->count();
         $this->recentTestimonials = TestimoniModel::orderBy('created_at', 'desc')
             ->take(5)
             ->get();
@@ -69,40 +72,40 @@ new class extends Component
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Paket Armada -->
+            <!-- Inquiry & Booking -->
             <x-partials.quick-menu
-                href="#"
-                icon="briefcase"
+                href="/admin/booking"
+                icon="clipboard-document-list"
                 color="indigo"
-                title="Paket Armada"
-                count="{{ $jmlPaket }}"
+                title="Inquiry & Booking"
+                count="{{ $jmlBooking }}"
             />
 
-            <!-- Layanan -->
+            <!-- Master Mobil -->
             <x-partials.quick-menu
-                href="#"
-                icon="bolt"
+                href="/admin/mobil"
+                icon="truck"
                 color="emerald"
-                title="Layanan"
-                count="{{ $jmlLayanan }}"
+                title="Master Mobil"
+                count="{{ $jmlMobil }}"
             />
 
-            <!-- Galeri -->
+            <!-- Unit Fisik Ready -->
             <x-partials.quick-menu
-                href="#"
-                icon="photo"
+                href="/admin/unit"
+                icon="key"
                 color="pink"
-                title="Galeri"
-                count="{{ $jmlGaleri }}"
+                title="Unit Ready"
+                count="{{ $jmlUnitReady }}"
             />
 
-            <!-- Testimoni -->
+            <!-- Jadwal Aktif / Kalender -->
             <x-partials.quick-menu
-                href="#"
-                icon="chat-bubble-left-right"
+                href="/admin/kalender"
+                icon="calendar-days"
                 color="amber"
-                title="Testimoni"
-                count="{{ $jmlTestimoni }}"
+                title="Jadwal Aktif"
+                count="{{ $jmlBookingAktif }}"
             />
         </div>
     </div>
@@ -114,7 +117,7 @@ new class extends Component
                 <flux:icon name="chat-bubble-left-right" class="size-6 text-amber-500" />
                 <span>Testimoni Terbaru</span>
             </h2>
-            <flux:button href="#" variant="ghost" size="sm" icon-trailing="chevron-right" wire:navigate>
+            <flux:button href="/admin/testimoni" variant="ghost" size="sm" icon-trailing="chevron-right" wire:navigate.hover>
                 Lihat Semua
             </flux:button>
         </div>

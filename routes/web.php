@@ -7,6 +7,7 @@ Route::livewire('/', 'pages-front::dashboard')->name('dashboard');
 Route::livewire('/armada', 'pages-front::armada')->name('armada');
 Route::livewire('/armada/{slug}', 'pages-front::armada-detail')->name('armada_detail');
 Route::livewire('/booking/sukses/{kode_booking}', 'pages-front::booking-sukses')->name('booking_sukses');
+Route::livewire('/cek-booking', 'pages-front::cek-booking')->name('cek_booking');
 
 Route::livewire('/admin/login', 'pages-admin::login')->name('admin_login');
 Route::prefix('/admin')->middleware('auth')->group(function () {
@@ -46,6 +47,11 @@ Route::prefix('/admin')->middleware('auth')->group(function () {
     Route::livewire('/zona/edit/{id}', 'pages-admin::zona.ae')->name('zona_edit');
 
     Route::livewire('/pengaturan', 'pages-admin::pengaturan.index')->name('pengaturan_index');
+
+    Route::livewire('/booking', 'pages-admin::booking.list')->name('booking_list');
+    Route::livewire('/booking/add', 'pages-admin::booking.add')->name('booking_add');
+    Route::livewire('/booking/{id}', 'pages-admin::booking.detail')->name('booking_detail');
+    Route::livewire('/kalender', 'pages-admin::kalender.index')->name('kalender_index');
 
     Route::livewire('/testimoni', 'pages-admin::testimoni.list')->name('testimoni_list');
     Route::livewire('/testimoni/add', 'pages-admin::testimoni.ae')->name('testimoni_add');

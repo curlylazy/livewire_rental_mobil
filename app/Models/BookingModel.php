@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Table(name: 'bookings', key: 'id', keyType: 'string', incrementing: false)]
@@ -45,6 +46,11 @@ class BookingModel extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(BookingPaymentModel::class, 'booking_id');
+    }
+
+    public function handover(): HasOne
+    {
+        return $this->hasOne(BookingHandoverModel::class, 'booking_id');
     }
 
     protected function casts(): array

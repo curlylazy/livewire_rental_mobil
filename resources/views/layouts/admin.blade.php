@@ -48,10 +48,12 @@
             <flux:sidebar.search placeholder="Search..." />
             <flux:sidebar.nav>
                 <flux:sidebar.item icon="home" wire:navigate.hover href="/admin/dashboard" :current="request()->is('admin/dashboard')">Dashboard</flux:sidebar.item>
+                <flux:sidebar.item icon="clipboard-document-list" wire:navigate.hover href="/admin/booking" :current="request()->is('admin/booking', 'admin/booking/*')">Inquiry & Booking</flux:sidebar.item>
+                <flux:sidebar.item icon="calendar-days" wire:navigate.hover href="/admin/kalender" :current="request()->is('admin/kalender', 'admin/kalender/*')">Kalender Unit</flux:sidebar.item>
                 <flux:sidebar.item icon="users" wire:navigate.hover href="/admin/user" :current="request()->is('admin/user', 'admin/user/*')">User</flux:sidebar.item>
                 <flux:sidebar.item icon="photo" wire:navigate.hover href="/admin/galeri" :current="request()->is('admin/galeri', 'admin/galeri/*')">Galeri</flux:sidebar.item>
                 <flux:sidebar.item icon="wrench-screwdriver" wire:navigate.hover href="/admin/our-service" :current="request()->is('admin/our-service', 'admin/our-service/*')">Our Service</flux:sidebar.item>
-                <flux:sidebar.item icon="briefcase" wire:navigate.hover href="/admin/paket" :current="request()->is('admin/paket', 'admin/paket/*')">Paket</flux:sidebar.item>
+                {{-- <flux:sidebar.item icon="briefcase" wire:navigate.hover href="/admin/paket" :current="request()->is('admin/paket', 'admin/paket/*')">Paket</flux:sidebar.item> --}}
                 <flux:sidebar.item icon="truck" wire:navigate.hover href="/admin/mobil" :current="request()->is('admin/mobil', 'admin/mobil/*')">Master Mobil</flux:sidebar.item>
                 <flux:sidebar.item icon="key" wire:navigate.hover href="/admin/unit" :current="request()->is('admin/unit', 'admin/unit/*')">Unit Fisik</flux:sidebar.item>
                 <flux:sidebar.item icon="map-pin" wire:navigate.hover href="/admin/zona" :current="request()->is('admin/zona', 'admin/zona/*')">Zona Antar-Jemput</flux:sidebar.item>

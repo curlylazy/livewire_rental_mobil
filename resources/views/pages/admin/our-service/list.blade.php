@@ -90,11 +90,12 @@ new class extends Component
                 <flux:table.column>Title</flux:table.column>
                 <flux:table.column>Description</flux:table.column>
                 <flux:table.column>Create</flux:table.column>
+                <flux:table.column align="end">Aksi</flux:table.column>
             </flux:table.columns>
 
             <flux:table.rows>
                 @foreach ($dataRows as $data)
-                    <flux:table.row class="hover:cursor-pointer" wire:click="$dispatch('selected-data', { 'data' : {{ $data }} })">
+                    <flux:table.row>
                         <flux:table.cell>{{ $loop->index + 1 }}</flux:table.cell>
                         <flux:table.cell>
                             @if ($data->icon)
@@ -108,6 +109,12 @@ new class extends Component
                         <flux:table.cell>{{ $data->title }}</flux:table.cell>
                         <flux:table.cell>{{ Str::limit($data->description, 60) }}</flux:table.cell>
                         <flux:table.cell>{{ IDateTime::formatDate($data->created_at) }}</flux:table.cell>
+                        <flux:table.cell align="end">
+                            <div class="flex items-center justify-end gap-1">
+                                <flux:button size="xs" variant="ghost" icon="pencil-square" href="/admin/our-service/edit/{{ $data->kodeour_service }}" wire:navigate.hover>Edit</flux:button>
+                                <flux:button size="xs" variant="ghost" icon="trash" class="text-red-600" wire:click="hapus('{{ $data->kodeour_service }}')" wire:confirm="Yakin ingin menghapus {{ $data->title }}?" />
+                            </div>
+                        </flux:table.cell>
                     </flux:table.row>
                 @endforeach
             </flux:table.rows>
@@ -118,12 +125,14 @@ new class extends Component
     <x-partials.viewsmall>
         <div class="grid grid-cols-1 gap-2">
             @foreach ($dataRows as $data)
-                <flux:card 
-                    size="sm" 
-                    class="hover:bg-zinc-50 dark:hover:bg-zinc-700 hover:cursor-pointer"
-                    wire:click="$dispatch('selected-data', { 'data' : {{ $data }} })"
-                >
-                    <flux:heading size="lg">{{ $data->title }}</flux:heading>
+                <flux:card size="sm">
+                    <div class="flex items-start justify-between gap-2">
+                        <flux:heading size="lg">{{ $data->title }}</flux:heading>
+                        <div class="flex items-center gap-1">
+                            <flux:button size="xs" variant="ghost" icon="pencil-square" href="/admin/our-service/edit/{{ $data->kodeour_service }}" wire:navigate.hover />
+                            <flux:button size="xs" variant="ghost" icon="trash" class="text-red-600" wire:click="hapus('{{ $data->kodeour_service }}')" wire:confirm="Yakin ingin menghapus {{ $data->title }}?" />
+                        </div>
+                    </div>
                     <div class="flex flex-col gap-1 mt-2">
                         <flux:text class="line-clamp-2">{{ $data->description }}</flux:text>
                         <flux:text class="text-xs">{{ IDateTime::formatDate($data->created_at) }}</flux:text>
