@@ -54,7 +54,7 @@
         <div id="mobileMenuOverlay" class="absolute inset-0 bg-black/60 opacity-0 transition-opacity"></div>
         <div class="absolute right-0 top-0 h-full w-[85%] max-w-xs bg-[var(--canvas-night)] text-[var(--on-primary)] shadow-2xl transform translate-x-full transition-transform" role="dialog" aria-modal="true" aria-label="Menu navigasi">
             <div class="flex items-center justify-between px-5 py-4">
-                <div class="font-semibold tracking-wide">Bali Car Rental</div>
+                <div class="font-semibold tracking-wide">Bli Catra Transport</div>
                 <button id="mobileMenuClose" class="text-white/90" aria-label="Tutup menu">✕</button>
             </div>
             <nav class="flex flex-col gap-1 px-5 pb-6">
@@ -78,7 +78,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
             <div class="grid gap-8 md:grid-cols-4">
                 <div class="md:col-span-1">
-                    <div class="text-lg font-semibold">Bali Car Rental</div>
+                    <div class="text-lg font-semibold">Bli Catra Transport</div>
                     <p class="mt-3 text-sm text-white/70">Perjalanan nyaman dan elegan di Pulau Dewata.</p>
                 </div>
                 <div>
@@ -100,8 +100,8 @@
                 </div>
                 <div>
                     <div class="text-sm font-semibold">CTA</div>
-                    <a class="btn-pill btn-outline-on-dark mt-3" href="#contact" onclick="document.getElementById('wa-link').click(); return false;">Chat via WhatsApp</a>
-                    <div class="mt-3 text-xs text-white/50">© <span id="year"></span> Bali Car Rental. All rights reserved.</div>
+                    <a class="btn-pill btn-outline-on-dark mt-3" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer">Chat via WhatsApp</a>
+                    <div class="mt-3 text-xs text-white/50">© <span id="year"></span> Bli Catra Transport. All rights reserved.</div>
                 </div>
             </div>
         </div>

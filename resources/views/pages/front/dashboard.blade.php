@@ -268,8 +268,8 @@ new class extends Component
                         <div class="rounded-2xl overflow-hidden border border-[var(--hairline-light)] bg-white">
                             <img
                                 class="h-72 w-full object-cover"
-                                src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=1400&q=80"
-                                alt="Tim profesional"
+                                src="{{ asset('images/banner.png') }}"
+                                alt="Armada dan layanan Bli Catra Transport"
                             />
                         </div>
                     </div>
@@ -278,7 +278,7 @@ new class extends Component
                             <span class="h-2.5 w-2.5 rounded-full bg-[var(--pistachio-10)]"></span>
                             <span class="text-sm font-semibold">Tentang Kami</span>
                         </div>
-                        <h2 class="mt-4 text-4xl sm:text-5xl font-medium">Visi & komitmen Bali Car Rental</h2>
+                        <h2 class="mt-4 text-4xl sm:text-5xl font-medium">Visi & komitmen Bli Catra Transport</h2>
 
                         <div class="mt-5 grid gap-4 md:grid-cols-2">
                             <div class="rounded-2xl border border-[var(--hairline-light)] bg-white p-6">
@@ -402,16 +402,16 @@ new class extends Component
                             <div class="text-sm font-semibold">Reservasi</div>
                             <p class="mt-2 text-sm text-black/70">Kami akan bantu rekomendasi paket dan ketersediaan armada.</p>
 
-                            <a id="wa-link" class="btn-pill btn-aloe mt-5 w-full" href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">Chat WhatsApp Sekarang</a>
-                            <p class="mt-3 text-xs text-black/50">Nomor bantuan: +62 812-3456-7890</p>
+                            <a id="wa-link" class="btn-pill btn-aloe mt-5 w-full" href="https://wa.me/6289652764880" target="_blank" rel="noreferrer">Chat WhatsApp Sekarang</a>
+                            <p class="mt-3 text-xs text-black/50">Nomor bantuan: +62 896-5276-4880</p>
                         </div>
 
                         <div class="mt-4 rounded-2xl border border-[var(--hairline-light)] bg-[var(--canvas-cream)] p-6">
                             <div class="text-sm font-semibold">Informasi</div>
                             <div class="mt-3 space-y-2 text-sm text-black/70">
                                 <div>📍 Lokasi: Bali (pool terdekat akan kami informasikan)</div>
-                                <div>✉️ Email: info@balicarrental.example</div>
-                                <div>☎️ WhatsApp: 0812-3456-7890</div>
+                                <div>✉️ Email: info@blicatratransport.com</div>
+                                <div>☎️ WhatsApp: 0896-5276-4880</div>
                             </div>
                         </div>
                     </div>
@@ -421,7 +421,7 @@ new class extends Component
                             <div class="h-72 sm:h-80 md:h-96">
                                 <iframe
                                     class="w-full h-full"
-                                    src="https://www.google.com/maps?q=Bali&output=embed"
+                                    src="https://maps.google.com/maps?q=Denpasar,Bali&t=&z=12&ie=UTF8&iwloc=&output=embed"
                                     loading="lazy"
                                     referrerpolicy="no-referrer-when-downgrade"
                                 ></iframe>
