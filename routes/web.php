@@ -33,6 +33,18 @@ Route::prefix('/admin')->middleware('auth')->group(function () {
     Route::livewire('/paket/add', 'pages-admin::paket.ae')->name('paket_add');
     Route::livewire('/paket/edit/{id}', 'pages-admin::paket.ae')->name('paket_edit');
 
+    Route::livewire('/mobil', 'pages-admin::mobil.list')->name('mobil_list');
+    Route::livewire('/mobil/add', 'pages-admin::mobil.ae')->name('mobil_add');
+    Route::livewire('/mobil/edit/{id}', 'pages-admin::mobil.ae')->name('mobil_edit');
+
+    Route::livewire('/unit', 'pages-admin::unit.list')->name('unit_list');
+
+    Route::livewire('/zona', 'pages-admin::zona.list')->name('zona_list');
+    Route::livewire('/zona/add', 'pages-admin::zona.ae')->name('zona_add');
+    Route::livewire('/zona/edit/{id}', 'pages-admin::zona.ae')->name('zona_edit');
+
+    Route::livewire('/pengaturan', 'pages-admin::pengaturan.index')->name('pengaturan_index');
+
     Route::livewire('/testimoni', 'pages-admin::testimoni.list')->name('testimoni_list');
     Route::livewire('/testimoni/add', 'pages-admin::testimoni.ae')->name('testimoni_add');
     Route::livewire('/testimoni/edit/{id}', 'pages-admin::testimoni.ae')->name('testimoni_edit');
